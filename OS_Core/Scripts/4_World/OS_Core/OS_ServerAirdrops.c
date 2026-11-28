@@ -10,12 +10,24 @@ class OS_ActiveAirdrop
 	float LandedAt;
 }
 
+//! letadlo na cestě k cíli (bedna zatím neexistuje)
+class OS_AirdropPlane
+{
+	string Name;
+	vector Target;          // místo dopadu (na zemi)
+	vector Start;           // kde letadlo začalo (výška = letová hladina nad cílem)
+	float Yaw;              // směr letu ve stupních (0 = sever)
+	float StartTime;
+	float DropTime;
+}
+
 class OS_ServerAirdrops
 {
 	protected static const string CFG_FILE = "Airdrops.json";
 
 	ref OS_AirdropConfig m_Cfg;
 	protected ref array<ref OS_ActiveAirdrop> m_Active = new array<ref OS_ActiveAirdrop>;
+	protected ref array<ref OS_AirdropPlane> m_Planes = new array<ref OS_AirdropPlane>;
 	protected float m_NextDrop;
 	protected float m_Timer;
 
@@ -42,6 +54,12 @@ class OS_ServerAirdrops
 	{
 		if (!m_Cfg.Enabled || !m_Cfg.ShowOnMap)
 			return;
+		foreach (OS_AirdropPlane plane : m_Planes)
+		{
+			names.Insert(OS_F("Airdrop: %1", OS_T(plane.Name)));
+			xs.Insert(plane.Target[0]);
+			zs.Insert(plane.Target[2]);
+		}
 		foreach (OS_ActiveAirdrop drop : m_Active)
 		{
 			if (!drop || !drop.Container)
@@ -79,6 +97,78 @@ class OS_ServerAirdrops
 	bool DropAt(string name, float x, float z)
 	{
 		vector ground = OS_Util.GroundPos(x, z);
+		int gx = Math.Round(x / 100);
+		int gz = Math.Round(z / 100);
+		if (m_Cfg.UsePlane && m_Cfg.PlaneSpeed > 1)
+		{
+			LaunchPlane(name, ground);
+			if (m_Cfg.AnnounceInChat)
+				OS_Util.ChatAll(OS_F("Letadlo s airdropem leti na: %1 (mapa, ctverec %2 / %3). Pozor na straze!", name, gx.ToString(), gz.ToString()));
+			RefreshMaps();
+			return true;
+		}
+		if (!SpawnCrate(name, ground))
+			return false;
+		if (m_Cfg.AnnounceInChat)
+			OS_Util.ChatAll(OS_F("AIRDROP pada: %1 (mapa, ctverec %2 / %3). Pozor na straze!", name, gx.ToString(), gz.ToString()));
+		return true;
+	}
+
+	// ------------------------------------------------------------ letadlo
+
+	protected void LaunchPlane(string name, vector ground)
+	{
+		OS_AirdropPlane plane = new OS_AirdropPlane();
+		plane.Name = name;
+		plane.Target = ground;
+		plane.Yaw = Math.RandomFloat(0, 360);
+		float dist = Math.Max(300, m_Cfg.PlaneDistance);
+		vector dir = YawDir(plane.Yaw);
+		plane.Start = ground - dir * dist;
+		plane.Start[1] = ground[1] + m_Cfg.DropHeight + 4;
+		plane.StartTime = g_Game.GetTickTime();
+		plane.DropTime = plane.StartTime + dist / m_Cfg.PlaneSpeed;
+		m_Planes.Insert(plane);
+		SendPlane(plane, null);
+		Print(OS_TAG + "AIRDROP letadlo -> " + name + " " + ground.ToString());
+	}
+
+	static vector YawDir(float yaw)
+	{
+		float rad = yaw * Math.DEG2RAD;
+		return Vector(Math.Sin(rad), 0, Math.Cos(rad));
+	}
+
+	//! klient si letadlo vytvoří lokálně a posouvá ho sám (plynulé, bez síťového provozu)
+	protected void SendPlane(OS_AirdropPlane plane, PlayerIdentity identity)
+	{
+		float dist = Math.Max(300, m_Cfg.PlaneDistance);
+		ScriptRPC rpc = new ScriptRPC();
+		rpc.Write(m_Cfg.PlaneClasses);
+		rpc.Write(m_Cfg.PlaneSoundSet);
+		rpc.Write(plane.Start);
+		rpc.Write(plane.Yaw + m_Cfg.PlaneYawOffset);
+		rpc.Write(plane.Yaw);
+		rpc.Write(m_Cfg.PlaneSpeed);
+		rpc.Write(m_Cfg.PlaneMinAboveGround);
+		rpc.Write(g_Game.GetTickTime() - plane.StartTime);    // už uletěný čas (hráč, který se připojil později)
+		rpc.Write(dist * 2 / m_Cfg.PlaneSpeed);                // celková doba letu
+		rpc.Send(null, OS_RPC_AIRDROP_PLANE, true, identity);
+	}
+
+	//! po připojení hráče - letadla, která jsou právě ve vzduchu
+	void SendPlanes(PlayerBase player)
+	{
+		if (!player || !player.GetIdentity())
+			return;
+		foreach (OS_AirdropPlane plane : m_Planes)
+		{
+			SendPlane(plane, player.GetIdentity());
+		}
+	}
+
+	protected bool SpawnCrate(string name, vector ground)
+	{
 		vector start = ground + Vector(0, m_Cfg.DropHeight, 0);
 		EntityAI container = EntityAI.Cast(g_Game.CreateObjectEx(m_Cfg.ContainerClass, start, ECE_KEEPHEIGHT | ECE_NOLIFETIME));
 		if (!container)
@@ -95,11 +185,6 @@ class OS_ServerAirdrops
 		m_Active.Insert(drop);
 
 		FillLoot(container);
-
-		int gx = Math.Round(x / 100);
-		int gz = Math.Round(z / 100);
-		if (m_Cfg.AnnounceInChat)
-			OS_Util.ChatAll(OS_F("AIRDROP pada: %1 (mapa, ctverec %2 / %3). Pozor na straze!", name, gx.ToString(), gz.ToString()));
 		Print(OS_TAG + "AIRDROP " + name + " na " + ground.ToString());
 		RefreshMaps();
 		return true;
@@ -217,6 +302,17 @@ class OS_ServerAirdrops
 
 	void OnUpdate(float timeslice, int playersOnline)
 	{
+		// letadla: nad cílem shodí bednu
+		for (int p = m_Planes.Count() - 1; p >= 0; p--)
+		{
+			OS_AirdropPlane plane = m_Planes[p];
+			if (g_Game.GetTickTime() < plane.DropTime)
+				continue;
+			m_Planes.Remove(p);
+			if (SpawnCrate(plane.Name, plane.Target) && m_Cfg.AnnounceInChat)
+				OS_Util.ChatAll(OS_F("Letadlo shodilo airdrop: %1", plane.Name));
+		}
+
 		// pád bedny plynule (každý snímek serveru)
 		for (int i = m_Active.Count() - 1; i >= 0; i--)
 		{

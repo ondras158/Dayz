@@ -60,6 +60,15 @@ class OS_AirdropConfig
 	float FallSpeed = 6;               // rychlost pádu na padáku (m/s)
 	float LifetimeMinutes = 40;        // po dopadu bedna zmizí (i s tím, co v ní zbylo)
 	string ContainerClass = "SeaChest";
+
+	// Letadlo: přiletí, nad cílem shodí bednu a odletí. Je jen vizuální (letí u každého klienta zvlášť).
+	bool UsePlane = true;
+	string PlaneClasses = "ExpansionAirdropPlane";          // model letadla z módu (první existující), víc oddělených |
+	string PlaneSoundSet = "Expansion_C130J_Loop_SoundSet"; // zvuk motorů ("" = žádný)
+	float PlaneSpeed = 70;             // m/s (cca 250 km/h)
+	float PlaneDistance = 2500;        // odkud přiletí (m před cílem) a kam odletí
+	float PlaneMinAboveGround = 80;    // nad kopci letí aspoň takhle vysoko
+	float PlaneYawOffset = 0;          // když model letí bokem/pozpátku: 90, 180 nebo -90
 	string SmokeClass = "M18SmokeGrenade_Red";   // kouř po dopadu ("" = žádný)
 	bool AnnounceInChat = true;
 	bool ShowOnMap = true;

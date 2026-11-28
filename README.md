@@ -75,7 +75,7 @@ Klávesy lze změnit ve hře: Nastavení → Ovládání → sekce **OS Core**.
 | Skupiny | Klávesa **J**: až 4 hráči zdarma, další místa za peníze, role vlastník / admin / člen, společný účet, spoluhráči na mapě a jména nad hlavou, bez zranění ve skupině | `Groups.json` |
 | Farmy | Klávesa **U**: zvířata (slepice, prasata, krávy, kozy, ovce), sad a skleník, krmivo a hnojivo, výroba i offline, Farmář a výkupna úrody; farma jen ve vlastní base | `Farms.json` |
 | Smrt a respawn | Zabití hráčem / AI: tělo s věcmi leží 2 hodiny pro kohokoli. Smrt od zombíka, zvířete, pádu, hladu…: věci máš po respawnu. Stejná postava (vzhled), dovednosti a únava zůstávají. Spawn na spacím místě (stan / přístřešek) | `Death.json` |
-| Airdropy | Každých ~45 min spadne na padáku bedna s lootem (vojenský / zdravotnický / zásoby) na náhodné místo, kouř, stráže, oznámení v chatu a značka na mapě; admin může shodit ručně | `Airdrops.json` |
+| Airdropy | Každých ~45 min přiletí letadlo a shodí na padáku bednu s lootem (vojenský / zdravotnický / zásoby) na náhodné místo, kouř, stráže, oznámení v chatu a značka na mapě; admin může shodit ručně | `Airdrops.json` |
 | Hlasový chat | Vanilla hlas + **skupinová vysílačka** (každá skupina má svůj kanál, vysílačky se naladí samy) a v HUDu kdo právě mluví | `Groups.json`, `Hud.json` |
 | Únava, spánek a emoce | Únava roste časem a během (menší výdrž, při vyčerpání ubývá zdraví); spánek přes menu **L** – postava si lehne, obrazovka ztmavne, ve stanu nebo v base rychleji; menu 21 emocí s oznámením v okolí; animace u vaření, farmy, bankomatu, obchodu, base a skupiny | `Sleep.json` |
 | HUD | Panel v rohu obrazovky: zdraví, krev, jídlo, voda, výdrž, teplo, zóna (bezpečná / PvP / PvE) a odpočet PvP, base, spoluhráči se vzdáleností, souřadnice, směr, čas, počet hráčů; klávesa **H** skryje | `Hud.json` |
@@ -568,6 +568,13 @@ přidej jejich classname a díly).
   munice, vesta, helma, granáty, noktovizor), *Zdravotnický*, *Zásoby*. Položka:
   `{ "Items": "M4A1|AKM", "Chance": 1, "Count": 1, "Attachments": ["ACOGOptic"] }` (`|` = náhodně jedno).
 - Po `LifetimeMinutes` (40 min) od dopadu bedna zmizí i se zbylým lootem.
+- **Letadlo** (`UsePlane`): bednu přiveze letadlo. Přiletí z náhodného směru ze vzdálenosti `PlaneDistance`
+  (2500 m) rychlostí `PlaneSpeed` (70 m/s, tj. ~36 s k cíli), nad cílem bednu shodí a odletí. Nad kopci letí
+  aspoň `PlaneMinAboveGround` m nad zemí. Model je z módu: `PlaneClasses` (výchozí `ExpansionAirdropPlane` –
+  C-130 z Expansionu), zvuk `PlaneSoundSet` (`Expansion_C130J_Loop_SoundSet`). Když model na serveru není,
+  bedna normálně spadne bez letadla. Letadlo je jen vizuální (každý klient si ho přehrává sám, plynule a bez
+  zátěže sítě; i hráč, který se připojí během letu, ho vidí na správném místě). Když by model letěl bokem nebo
+  pozpátku, nastav `PlaneYawOffset` na 90 / 180 / -90.
 - Admin nástroje: *Airdrop u cíle*, *Airdrop náhodně*.
 
 **Hlasový chat a skupinová vysílačka**
@@ -838,7 +845,7 @@ Chybu z logu mi pošli a opravím ji.
 - **Farmy:** zvířata, sad a skleník, krmivo a hnojivo, vejce, výroba i offline, Farmář a Výkupna;
   nově jen ve vlastní base.
 - **Smrt a respawn:** tělo s věcmi 2 h po zabití hráčem / AI, věci zpět po smrti od prostředí, stejná postava a staty, spawn na spacím místě (stan / přístřešek).
-- **Airdropy:** bedna na padáku s lootem, kouř, stráže, oznámení a mapa, ruční shození adminem.
+- **Airdropy:** letadlo přiletí a shodí bednu na padáku s lootem, kouř, stráže, oznámení a mapa, ruční shození adminem.
 - **AI vojáci (Expansion AI):** nestřílí přes zdi, vidí jen rozumně daleko, hlídky, útoky na base, stráže airdropů, konvoje s nákladem k přepadení.
 - **Hlasový chat:** skupinová vysílačka (vlastní kanál skupiny, automatické naladění) a v HUDu kdo právě mluví.
 - **Únava, spánek a emoce:** únava v HUDu, spaní ve stanu / base, menu emocí (L), animace u akcí módu.

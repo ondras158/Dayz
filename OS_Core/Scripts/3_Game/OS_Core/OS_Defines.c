@@ -67,6 +67,7 @@ const int OS_RPC_BED_CLASSES   = 784512102; // server -> klient: předměty nav�
 const int OS_RPC_MARKET_OPEN   = 784512103; // klient -> server: bazar hráčů
 const int OS_RPC_MARKET_DATA   = 784512104; // server -> klient: nabídky, moje věci a auta
 const int OS_RPC_MARKET_ACTION = 784512105; // klient -> server: vystavit / koupit / stáhnout / vyzvednout
+const int OS_RPC_AIRDROP_PLANE = 784512106; // server -> klient: letadlo s airdropem (jen vizuál, letí u klienta)
 
 enum OS_MarketAction
 {

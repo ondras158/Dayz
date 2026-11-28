@@ -55,6 +55,7 @@ class OS_Client
 		m_SleepView.Update();
 		OS_ClientAnim.Update();
 		m_Freecam.Update(g_Game.GetDeltaT());
+		OS_ClientPlanes.Update(g_Game.GetDeltaT());
 	}
 
 	void OpenEmotes()
@@ -113,6 +114,7 @@ class OS_Client
 			m_NameTags.Destroy();
 		if (m_Placer)
 			m_Placer.Destroy();
+		OS_ClientPlanes.Clear();
 		DayZGame.Event_OnRPC.Remove(OnRPC);
 	}
 
@@ -200,6 +202,9 @@ class OS_Client
 				break;
 			case OS_RPC_HUD:
 				OS_ClientHud.Read(ctx);
+				break;
+			case OS_RPC_AIRDROP_PLANE:
+				OS_ClientPlanes.Read(ctx);
 				break;
 			case OS_RPC_BED_CLASSES:
 				OS_ClientBeds.Read(ctx);

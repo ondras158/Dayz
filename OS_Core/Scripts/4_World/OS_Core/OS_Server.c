@@ -131,6 +131,7 @@ class OS_Server
 			m_Groups.SendGroupId(player);
 			m_Death.RememberCharacter(player);
 			m_Death.SendBedClasses(player);
+			m_Airdrops.SendPlanes(player);
 			if (m_Groups.m_Cfg.AutoTuneOnJoin)
 				m_Groups.TuneRadios(player, false);
 			m_Vehicles.SendPersonalGarage(player);
