@@ -101,7 +101,7 @@ OS_Core/
     │             OS_*Config.c     třídy konfigurace + výchozí hodnoty (obchod, auta, banka, skupiny,
     │                              farmy, PvP, base)
     │             OS_Lang.c        překlady (OS_T / OS_F), OS_LangData.c = vestavěné texty z lang/*.json
-    │             OS_VehicleOwner.c vlastnictví a zamykání vozidel
+    │             OS_VehOwnerData.c vlastnictví a zamykání vozidel (data), 4_World/OS_VehicleOwner.c napojení na vozidla
     ├── 4_World/  OS_Server*.c     serverová logika (každá funkce zvlášť: obchod, banka, auta, skupiny,
     │                              farmy, PvP, base, admin…)
     │             OS_TraderScanner.c  automatický katalog předmětů
