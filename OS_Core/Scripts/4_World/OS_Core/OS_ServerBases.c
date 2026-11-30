@@ -82,6 +82,21 @@ class OS_ServerBases
 		return m_Groups && m_Groups.SameGroup(steamId, base.OwnerId);
 	}
 
+	//! smí hráč na tomhle místě stavět / rozebírat? (mimo base vždy ano, v base jen majitel a skupina)
+	bool CanBuildAt(PlayerBase player, vector pos, bool dismantle)
+	{
+		if (!m_Cfg.Enabled || !player)
+			return true;
+		if (dismantle && !m_Cfg.OnlyGroupDismantlesInBase)
+			return true;
+		if (!dismantle && !m_Cfg.OnlyGroupBuildsInBase)
+			return true;
+		OS_Base base = BaseAt(pos);
+		if (!base)
+			return true;
+		return CanUse(OS_Util.SteamId(player), base);
+	}
+
 	//! hráč stojí ve své base nebo v base skupiny
 	bool IsInOwnBase(PlayerBase player)
 	{
@@ -406,6 +421,15 @@ class OS_ServerBases
 			return m_Cfg.KeepVehiclesInBase;
 		if (BaseBuildingBase.Cast(entity))
 			return m_Cfg.KeepBuildingsInBase;
+		if (m_Cfg.KeepBuildingsInBase && m_Cfg.KeepClassPrefixes)
+		{
+			string type = entity.GetType();
+			foreach (string prefix : m_Cfg.KeepClassPrefixes)
+			{
+				if (prefix != "" && type.IndexOf(prefix) == 0)
+					return true;
+			}
+		}
 		if (!m_Cfg.KeepStorageInBase)
 			return false;
 		if (TentBase.Cast(entity))

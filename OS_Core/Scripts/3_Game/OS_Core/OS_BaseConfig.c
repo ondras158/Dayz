@@ -29,6 +29,12 @@ class OS_BaseConfig
 	bool KeepBuildingsInBase = true;    // ploty, brány, věže a další stavby
 	bool KeepVehiclesInBase = false;    // auta zaparkovaná v base
 	float StorageRefreshMinutes = 30;   // jak často se životnost obnovuje
+	// stavby módů, které nejsou vanilla stavbou (BaseBuildingPlus apod.) - podle začátku classname
+	ref array<string> KeepClassPrefixes = {"BBP_"};
+	// cizí base: stavět / pokládat stavební sady a rozebírat smí jen majitel a jeho skupina
+	// (platí pro vanilla ploty a věže i pro BaseBuildingPlus; ničit při raidu jde dál)
+	bool OnlyGroupBuildsInBase = true;
+	bool OnlyGroupDismantlesInBase = true;
 	string MapColor = "70 140 255";
 	ref array<ref OS_BaseLevel> Levels = new array<ref OS_BaseLevel>;
 

@@ -198,11 +198,11 @@ class ActionOSCodeLockUnlock : ActionInteractBase
 		return codeLock.OS_CanAccess(id, OS_ClientSettings.GroupId);
 	}
 
-	//! zamknout jen zavřenou bránu
+	//! zamknout jen zavřenou bránu / dveře (vanilla plot i stavby módů jako BaseBuildingPlus)
 	static bool GateClosed(DigitalCodeLock codeLock)
 	{
-		Fence fence = Fence.Cast(codeLock.GetHierarchyParent());
-		return !fence || !fence.IsOpened();
+		BaseBuildingBase building = BaseBuildingBase.Cast(codeLock.GetHierarchyParent());
+		return !building || !building.IsOpened();
 	}
 
 	override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)

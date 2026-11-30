@@ -713,10 +713,15 @@ přidej jejich classname a díly).
   ploty, brány a věže (`KeepBuildingsInBase`) a volitelně auta (`KeepVehiclesInBase`, výchozí vypnuto).
   Funguje i bez vztyčené vlajky a na celý poloměr base (vanilla vlajka chrání jen do své vzdálenosti a jen vztyčená).
   Věci se dál dají ukrást, jen nezmizí samy.
+  Stavby módů, které nejsou vanilla stavbou, se obnovují podle začátku názvu třídy: `KeepClassPrefixes`
+  (výchozí `["BBP_"]` = všechny díly **BaseBuildingPlus**; další mód přidáš např. `"Expansion"`).
+- **Cizí base:** stavět, pokládat stavební sady a rozebírat smí v poloměru base jen **majitel a jeho skupina**
+  (`OnlyGroupBuildsInBase`, `OnlyGroupDismantlesInBase`). Platí pro vanilla ploty / věže i **BaseBuildingPlus**
+  (používá vanilla stavění). Ničit stavby při raidu (nástroji, výbušninami) jde dál. Mimo base se staví volně.
 - Admin nástroje: *Smazat base* (nejbližší do 300 m od cíle).
 
 **Kódový zámek** – používá vanilla **DigitalCodeLock** (DayZ 1.30): dá se nasadit na bránu plotu i na dveře,
-potřebuje 9V baterii a kód se zadává v jeho menu. Prodává se v kategorii *Stavba základny* (Železářství), baterie v *Elektronice*.
+potřebuje 9V baterii a kód se zadává v jeho menu. Funguje i na dveřích a branách **BaseBuildingPlus** (skupina je odemyká bez kódu; zamknout jde jen zavřené). Prodává se v kategorii *Stavba základny* (Železářství), baterie v *Elektronice*.
 - Kdo kód nastaví jako první, je **majitel**. Majitel a jeho skupina mají u zámku akce **Odemknout (skupina)**
   a **Zamknout (skupina)** – bez zadávání kódu (zamknout jde jen zavřená brána). Ostatní musí znát kód.
 - Admin nástroje: *Odemknout zámek* a *Smazat kód* (nejbližší zámek do 5 m od cíle; po smazání bude majitelem ten,

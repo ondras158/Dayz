@@ -147,6 +147,8 @@ class OS_LangData
 		m.Set("Priklad - Autocentrum", "Priklad - Autocentrum");
 		m.Set("Priklad - Heliport", "Priklad - Heliport");
 		m.Set("Priklad - Pristav", "Priklad - Pristav");
+		m.Set("Base", "Base");
+		m.Set("Tady je cizi base - stavet a rozebirat muze jen jeji skupina.", "Tady je cizi base - stavet a rozebirat muze jen jeji skupina.");
 		m.Set("Zamknout", "Zamknout");
 		m.Set("Auto", "Auto");
 		m.Set("Zamceno", "Zamceno");
@@ -155,7 +157,6 @@ class OS_LangData
 		m.Set("Odemknout (skupina)", "Odemknout (skupina)");
 		m.Set("Zamek", "Zamek");
 		m.Set("Zamknout (skupina)", "Zamknout (skupina)");
-		m.Set("Base", "Base");
 		m.Set("Varit podle receptu", "Varit podle receptu");
 		m.Set("Nastavit spawn zde", "Nastavit spawn zde");
 		m.Set("Bankovka %1 %2", "Bankovka %1 %2");
@@ -200,11 +201,11 @@ class OS_LangData
 		m.Set("Pocasi: %1 (zmena behem 30 s)", "Pocasi: %1 (zmena behem 30 s)");
 		m.Set("Na zemi: %1x %2", "Na zemi: %1x %2");
 		m.Set("Vozidlo %1 se nepodarilo vytvorit.", "Vozidlo %1 se nepodarilo vytvorit.");
-		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Vozidlo %1 je pripravene (bez majitele).");
 	}
 
 	protected static void Fill_cs_1(map<string, string> m)
 	{
+		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Vozidlo %1 je pripravene (bez majitele).");
 		m.Set("Opraveno: %1", "Opraveno: %1");
 		m.Set("Zniceno: %1", "Zniceno: %1");
 		m.Set("Smazano: %1", "Smazano: %1");
@@ -354,11 +355,11 @@ class OS_LangData
 		m.Set("Naladeno na kanal skupiny %1 (%2 MHz). Vysilacku zapni, pro vysilani ji drz v ruce.", "Naladeno na kanal skupiny %1 (%2 MHz). Vysilacku zapni, pro vysilani ji drz v ruce.");
 		m.Set("Nemas u sebe vysilacku. Kanal skupiny je %1.", "Nemas u sebe vysilacku. Kanal skupiny je %1.");
 		m.Set("%1 Novy vlastnik: %2.", "%1 Novy vlastnik: %2.");
-		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Mista kupuje vlastnik nebo admin skupiny.");
 	}
 
 	protected static void Fill_cs_2(map<string, string> m)
 	{
+		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Mista kupuje vlastnik nebo admin skupiny.");
 		m.Set("Skupina uz ma maximum mist (%1).", "Skupina uz ma maximum mist (%1).");
 		m.Set("ze skupinoveho uctu", "ze skupinoveho uctu");
 		m.Set("z tvych penez", "z tvych penez");
@@ -508,11 +509,11 @@ class OS_LangData
 		m.Set("Natankovano za %1 %2.", "Natankovano za %1 %2.");
 		m.Set("Pro tento typ auta nemame dily.", "Pro tento typ auta nemame dily.");
 		m.Set("Auto ma vsechny dily.", "Auto ma vsechny dily.");
-		m.Set("Doplneno dilu: %1 za %2 %3.", "Doplneno dilu: %1 za %2 %3.");
 	}
 
 	protected static void Fill_cs_3(map<string, string> m)
 	{
+		m.Set("Doplneno dilu: %1 za %2 %3.", "Doplneno dilu: %1 za %2 %3.");
 		m.Set("Auto uz ma majitele.", "Auto uz ma majitele.");
 		m.Set("Auto je tvoje. Zamknes ho u auta klavesou F.", "Auto je tvoje. Zamknes ho u auta klavesou F.");
 		m.Set("V aute nekdo sedi.", "V aute nekdo sedi.");
@@ -662,11 +663,11 @@ class OS_LangData
 		m.Set("%1  (online)", "%1  (online)");
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Ucet skupiny: %1%2 (vklad / vyber v bankomatu)");
-		m.Set("Maximum mist (%1)", "Maximum mist (%1)");
 	}
 
 	protected static void Fill_cs_4(map<string, string> m)
 	{
+		m.Set("Maximum mist (%1)", "Maximum mist (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Koupit dalsi misto (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Pozvanka do skupiny %1");
 		m.Set("od hrace %1", "od hrace %1");
@@ -816,11 +817,11 @@ class OS_LangData
 		m.Set("Vyber vec nebo auto vpravo.", "Vyber vec nebo auto vpravo.");
 		m.Set("Zadej cenu.", "Zadej cenu.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Osobni garaze jsou na serveru vypnute.");
-		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Tvoje garaz: %1 / %2   (%3 m)");
 	}
 
 	protected static void Fill_cs_5(map<string, string> m)
 	{
+		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Tvoje garaz: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Garaz je i na mape. Dojdi k ni a pouzij klavesu B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Nemas osobni garaz. Postav ji tam, kde stojis.");
@@ -1019,6 +1020,8 @@ class OS_LangData
 		m.Set("Priklad - Autocentrum", "Example - Car dealer");
 		m.Set("Priklad - Heliport", "Example - Heliport");
 		m.Set("Priklad - Pristav", "Example - Harbor");
+		m.Set("Base", "Base");
+		m.Set("Tady je cizi base - stavet a rozebirat muze jen jeji skupina.", "This is someone else's base - only its group can build and dismantle here.");
 		m.Set("Zamknout", "Lock");
 		m.Set("Auto", "Car");
 		m.Set("Zamceno", "Locked");
@@ -1027,7 +1030,6 @@ class OS_LangData
 		m.Set("Odemknout (skupina)", "Unlock (group)");
 		m.Set("Zamek", "Lock");
 		m.Set("Zamknout (skupina)", "Lock (group)");
-		m.Set("Base", "Base");
 		m.Set("Varit podle receptu", "Cook a recipe");
 		m.Set("Nastavit spawn zde", "Set spawn here");
 		m.Set("Bankovka %1 %2", "Banknote %1 %2");
@@ -1072,11 +1074,11 @@ class OS_LangData
 		m.Set("Pocasi: %1 (zmena behem 30 s)", "Weather: %1 (changes within 30 s)");
 		m.Set("Na zemi: %1x %2", "On the ground: %1x %2");
 		m.Set("Vozidlo %1 se nepodarilo vytvorit.", "Vehicle %1 could not be created.");
-		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Vehicle %1 is ready (no owner).");
 	}
 
 	protected static void Fill_en_1(map<string, string> m)
 	{
+		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Vehicle %1 is ready (no owner).");
 		m.Set("Opraveno: %1", "Repaired: %1");
 		m.Set("Zniceno: %1", "Destroyed: %1");
 		m.Set("Smazano: %1", "Deleted: %1");
@@ -1226,11 +1228,11 @@ class OS_LangData
 		m.Set("Naladeno na kanal skupiny %1 (%2 MHz). Vysilacku zapni, pro vysilani ji drz v ruce.", "Tuned to group channel %1 (%2 MHz). Turn the radio on, hold it in your hands to transmit.");
 		m.Set("Nemas u sebe vysilacku. Kanal skupiny je %1.", "You don't have a radio. The group channel is %1.");
 		m.Set("%1 Novy vlastnik: %2.", "%1 New owner: %2.");
-		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Slots are bought by the group owner or an admin.");
 	}
 
 	protected static void Fill_en_2(map<string, string> m)
 	{
+		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Slots are bought by the group owner or an admin.");
 		m.Set("Skupina uz ma maximum mist (%1).", "The group already has the maximum number of slots (%1).");
 		m.Set("ze skupinoveho uctu", "from the group account");
 		m.Set("z tvych penez", "from your money");
@@ -1380,11 +1382,11 @@ class OS_LangData
 		m.Set("Natankovano za %1 %2.", "Refueled for %1 %2.");
 		m.Set("Pro tento typ auta nemame dily.", "We don't have parts for this type of car.");
 		m.Set("Auto ma vsechny dily.", "The car has all its parts.");
-		m.Set("Doplneno dilu: %1 za %2 %3.", "Parts added: %1 for %2 %3.");
 	}
 
 	protected static void Fill_en_3(map<string, string> m)
 	{
+		m.Set("Doplneno dilu: %1 za %2 %3.", "Parts added: %1 for %2 %3.");
 		m.Set("Auto uz ma majitele.", "The car already has an owner.");
 		m.Set("Auto je tvoje. Zamknes ho u auta klavesou F.", "The car is yours. Lock it at the car with key F.");
 		m.Set("V aute nekdo sedi.", "Someone is sitting in the car.");
@@ -1534,11 +1536,11 @@ class OS_LangData
 		m.Set("%1  (online)", "%1  (online)");
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Group account: %1%2 (deposit / withdraw at an ATM)");
-		m.Set("Maximum mist (%1)", "Maximum slots (%1)");
 	}
 
 	protected static void Fill_en_4(map<string, string> m)
 	{
+		m.Set("Maximum mist (%1)", "Maximum slots (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Buy another slot (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Invite to group %1");
 		m.Set("od hrace %1", "from player %1");
@@ -1688,11 +1690,11 @@ class OS_LangData
 		m.Set("Vyber vec nebo auto vpravo.", "Select an item or car on the right.");
 		m.Set("Zadej cenu.", "Enter a price.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Personal garages are disabled on the server.");
-		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Your garage: %1 / %2   (%3 m)");
 	}
 
 	protected static void Fill_en_5(map<string, string> m)
 	{
+		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Your garage: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "You are at the garage - key B = store / retrieve vehicle.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "The garage is also on the map. Go there and use key B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "You have no personal garage. Build it where you are standing.");
@@ -1891,6 +1893,8 @@ class OS_LangData
 		m.Set("Priklad - Autocentrum", "Beispiel - Autohaus");
 		m.Set("Priklad - Heliport", "Beispiel - Hubschrauberlandeplatz");
 		m.Set("Priklad - Pristav", "Beispiel - Hafen");
+		m.Set("Base", "Basis");
+		m.Set("Tady je cizi base - stavet a rozebirat muze jen jeji skupina.", "Das ist eine fremde Basis - nur ihre Gruppe darf hier bauen und abbauen.");
 		m.Set("Zamknout", "Abschließen");
 		m.Set("Auto", "Auto");
 		m.Set("Zamceno", "Abgeschlossen");
@@ -1899,7 +1903,6 @@ class OS_LangData
 		m.Set("Odemknout (skupina)", "Aufschließen (Gruppe)");
 		m.Set("Zamek", "Schloss");
 		m.Set("Zamknout (skupina)", "Abschließen (Gruppe)");
-		m.Set("Base", "Basis");
 		m.Set("Varit podle receptu", "Nach Rezept kochen");
 		m.Set("Nastavit spawn zde", "Spawn hier setzen");
 		m.Set("Bankovka %1 %2", "Banknote %1 %2");
@@ -1944,11 +1947,11 @@ class OS_LangData
 		m.Set("Pocasi: %1 (zmena behem 30 s)", "Wetter: %1 (Änderung innerhalb von 30 s)");
 		m.Set("Na zemi: %1x %2", "Auf dem Boden: %1x %2");
 		m.Set("Vozidlo %1 se nepodarilo vytvorit.", "Fahrzeug %1 konnte nicht erstellt werden.");
-		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Fahrzeug %1 ist bereit (ohne Besitzer).");
 	}
 
 	protected static void Fill_de_1(map<string, string> m)
 	{
+		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Fahrzeug %1 ist bereit (ohne Besitzer).");
 		m.Set("Opraveno: %1", "Repariert: %1");
 		m.Set("Zniceno: %1", "Zerstört: %1");
 		m.Set("Smazano: %1", "Gelöscht: %1");
@@ -2098,11 +2101,11 @@ class OS_LangData
 		m.Set("Naladeno na kanal skupiny %1 (%2 MHz). Vysilacku zapni, pro vysilani ji drz v ruce.", "Auf Gruppenkanal %1 (%2 MHz) eingestellt. Schalte das Funkgerät ein, zum Senden halte es in der Hand.");
 		m.Set("Nemas u sebe vysilacku. Kanal skupiny je %1.", "Du hast kein Funkgerät dabei. Der Gruppenkanal ist %1.");
 		m.Set("%1 Novy vlastnik: %2.", "%1 Neuer Besitzer: %2.");
-		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Plätze kauft der Besitzer oder ein Admin der Gruppe.");
 	}
 
 	protected static void Fill_de_2(map<string, string> m)
 	{
+		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Plätze kauft der Besitzer oder ein Admin der Gruppe.");
 		m.Set("Skupina uz ma maximum mist (%1).", "Die Gruppe hat schon die maximale Anzahl an Plätzen (%1).");
 		m.Set("ze skupinoveho uctu", "vom Gruppenkonto");
 		m.Set("z tvych penez", "von deinem Geld");
@@ -2252,11 +2255,11 @@ class OS_LangData
 		m.Set("Natankovano za %1 %2.", "Für %1 %2 getankt.");
 		m.Set("Pro tento typ auta nemame dily.", "Für diesen Autotyp haben wir keine Teile.");
 		m.Set("Auto ma vsechny dily.", "Das Auto hat alle Teile.");
-		m.Set("Doplneno dilu: %1 za %2 %3.", "Teile ergänzt: %1 für %2 %3.");
 	}
 
 	protected static void Fill_de_3(map<string, string> m)
 	{
+		m.Set("Doplneno dilu: %1 za %2 %3.", "Teile ergänzt: %1 für %2 %3.");
 		m.Set("Auto uz ma majitele.", "Das Auto hat schon einen Besitzer.");
 		m.Set("Auto je tvoje. Zamknes ho u auta klavesou F.", "Das Auto gehört dir. Abschließen am Auto mit Taste F.");
 		m.Set("V aute nekdo sedi.", "Im Auto sitzt jemand.");
@@ -2406,11 +2409,11 @@ class OS_LangData
 		m.Set("%1  (online)", "%1  (online)");
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Gruppenkonto: %1%2 (Ein-/Auszahlung am Geldautomaten)");
-		m.Set("Maximum mist (%1)", "Maximale Plätze (%1)");
 	}
 
 	protected static void Fill_de_4(map<string, string> m)
 	{
+		m.Set("Maximum mist (%1)", "Maximale Plätze (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Weiteren Platz kaufen (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Einladung in die Gruppe %1");
 		m.Set("od hrace %1", "von Spieler %1");
@@ -2560,11 +2563,11 @@ class OS_LangData
 		m.Set("Vyber vec nebo auto vpravo.", "Wähle rechts einen Gegenstand oder ein Auto.");
 		m.Set("Zadej cenu.", "Gib einen Preis ein.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Eigene Garagen sind auf dem Server deaktiviert.");
-		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Deine Garage: %1 / %2   (%3 m)");
 	}
 
 	protected static void Fill_de_5(map<string, string> m)
 	{
+		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Deine Garage: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Du bist an der Garage - Taste B = Fahrzeug einlagern / abholen.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Die Garage ist auch auf der Karte. Geh hin und drück Taste B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Du hast keine eigene Garage. Bau sie dort, wo du stehst.");
@@ -2763,6 +2766,8 @@ class OS_LangData
 		m.Set("Priklad - Autocentrum", "Przykład - Salon samochodowy");
 		m.Set("Priklad - Heliport", "Przykład - Lądowisko");
 		m.Set("Priklad - Pristav", "Przykład - Port");
+		m.Set("Base", "Baza");
+		m.Set("Tady je cizi base - stavet a rozebirat muze jen jeji skupina.", "To cudza baza - budować i rozbierać może tu tylko jej grupa.");
 		m.Set("Zamknout", "Zamknij");
 		m.Set("Auto", "Pojazd");
 		m.Set("Zamceno", "Zamknięto");
@@ -2771,7 +2776,6 @@ class OS_LangData
 		m.Set("Odemknout (skupina)", "Otwórz (grupa)");
 		m.Set("Zamek", "Zamek");
 		m.Set("Zamknout (skupina)", "Zamknij (grupa)");
-		m.Set("Base", "Baza");
 		m.Set("Varit podle receptu", "Gotuj według przepisu");
 		m.Set("Nastavit spawn zde", "Ustaw spawn tutaj");
 		m.Set("Bankovka %1 %2", "Banknot %1 %2");
@@ -2816,11 +2820,11 @@ class OS_LangData
 		m.Set("Pocasi: %1 (zmena behem 30 s)", "Pogoda: %1 (zmiana w ciągu 30 s)");
 		m.Set("Na zemi: %1x %2", "Na ziemi: %1x %2");
 		m.Set("Vozidlo %1 se nepodarilo vytvorit.", "Nie udało się utworzyć pojazdu %1.");
-		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Pojazd %1 jest gotowy (bez właściciela).");
 	}
 
 	protected static void Fill_pl_1(map<string, string> m)
 	{
+		m.Set("Vozidlo %1 je pripravene (bez majitele).", "Pojazd %1 jest gotowy (bez właściciela).");
 		m.Set("Opraveno: %1", "Naprawiono: %1");
 		m.Set("Zniceno: %1", "Zniszczono: %1");
 		m.Set("Smazano: %1", "Usunięto: %1");
@@ -2970,11 +2974,11 @@ class OS_LangData
 		m.Set("Naladeno na kanal skupiny %1 (%2 MHz). Vysilacku zapni, pro vysilani ji drz v ruce.", "Nastawiono na kanał grupy %1 (%2 MHz). Włącz krótkofalówkę, aby nadawać, trzymaj ją w rękach.");
 		m.Set("Nemas u sebe vysilacku. Kanal skupiny je %1.", "Nie masz krótkofalówki. Kanał grupy to %1.");
 		m.Set("%1 Novy vlastnik: %2.", "%1 Nowy właściciel: %2.");
-		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Miejsca kupuje właściciel lub admin grupy.");
 	}
 
 	protected static void Fill_pl_2(map<string, string> m)
 	{
+		m.Set("Mista kupuje vlastnik nebo admin skupiny.", "Miejsca kupuje właściciel lub admin grupy.");
 		m.Set("Skupina uz ma maximum mist (%1).", "Grupa ma już maksymalną liczbę miejsc (%1).");
 		m.Set("ze skupinoveho uctu", "z konta grupy");
 		m.Set("z tvych penez", "z twoich pieniędzy");
@@ -3124,11 +3128,11 @@ class OS_LangData
 		m.Set("Natankovano za %1 %2.", "Zatankowano za %1 %2.");
 		m.Set("Pro tento typ auta nemame dily.", "Nie mamy części do tego typu pojazdu.");
 		m.Set("Auto ma vsechny dily.", "Pojazd ma wszystkie części.");
-		m.Set("Doplneno dilu: %1 za %2 %3.", "Uzupełniono części: %1 za %2 %3.");
 	}
 
 	protected static void Fill_pl_3(map<string, string> m)
 	{
+		m.Set("Doplneno dilu: %1 za %2 %3.", "Uzupełniono części: %1 za %2 %3.");
 		m.Set("Auto uz ma majitele.", "Pojazd ma już właściciela.");
 		m.Set("Auto je tvoje. Zamknes ho u auta klavesou F.", "Pojazd jest twój. Zamkniesz go przy pojeździe klawiszem F.");
 		m.Set("V aute nekdo sedi.", "Ktoś siedzi w pojeździe.");
@@ -3278,11 +3282,11 @@ class OS_LangData
 		m.Set("%1  (online)", "%1  (online)");
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Konto grupy: %1%2 (wpłata / wypłata w bankomacie)");
-		m.Set("Maximum mist (%1)", "Maksimum miejsc (%1)");
 	}
 
 	protected static void Fill_pl_4(map<string, string> m)
 	{
+		m.Set("Maximum mist (%1)", "Maksimum miejsc (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Kup kolejne miejsce (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Zaproszenie do grupy %1");
 		m.Set("od hrace %1", "od gracza %1");
@@ -3432,11 +3436,11 @@ class OS_LangData
 		m.Set("Vyber vec nebo auto vpravo.", "Wybierz przedmiot lub pojazd po prawej.");
 		m.Set("Zadej cenu.", "Wpisz cenę.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Własne garaże są na serwerze wyłączone.");
-		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Twój garaż: %1 / %2   (%3 m)");
 	}
 
 	protected static void Fill_pl_5(map<string, string> m)
 	{
+		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Twój garaż: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jesteś przy garażu - klawisz B = zaparkuj / odbierz pojazd.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Garaż jest też na mapie. Idź do niego i użyj klawisza B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Nie masz własnego garażu. Zbuduj go tam, gdzie stoisz.");
