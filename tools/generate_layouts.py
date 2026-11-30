@@ -495,6 +495,23 @@ LAYOUTS["emote_menu.layout"] = layout("OS_EmoteMenu", 460, 600, [
     text("Status", 20, 552, 420, 26, "", align="center"),
 ])
 
+# špunty do uší: malá značka vpravo nahoře
+LAYOUTS["earplugs.layout"] = f"""FrameWidgetClass OS_Earplugs {{
+ ignorepointer 1
+ position 20 20
+ size 150 30
+ halign right_ref
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {{
+{indent(hud_panel("Bg", 0, 0, 150, 30, "0 0 0 0.55"), 2)}
+{indent(hud_text("Label", 8, 0, 134, 30, "", "center"), 2)}
+ }}
+}}
+"""
+
 # ztmavená obrazovka ve spánku
 LAYOUTS["sleep.layout"] = """FrameWidgetClass OS_Sleep {
  ignorepointer 1

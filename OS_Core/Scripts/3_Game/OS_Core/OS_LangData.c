@@ -528,6 +528,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Chyba pri ukladani garaze.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Auto vyzvednuto - stoji na parkovisti.");
 		m.Set("Neznamy hrac", "Neznamy hrac");
+		m.Set("Spunty: %1 %", "Spunty: %1 %");
 		m.Set("Zdravi", "Zdravi");
 		m.Set("Jidlo", "Jidlo");
 		m.Set("Voda", "Voda");
@@ -662,11 +663,11 @@ class OS_LangData
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Ucet skupiny: %1%2 (vklad / vyber v bankomatu)");
 		m.Set("Maximum mist (%1)", "Maximum mist (%1)");
-		m.Set("Koupit dalsi misto (%1%2)", "Koupit dalsi misto (%1%2)");
 	}
 
 	protected static void Fill_cs_4(map<string, string> m)
 	{
+		m.Set("Koupit dalsi misto (%1%2)", "Koupit dalsi misto (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Pozvanka do skupiny %1");
 		m.Set("od hrace %1", "od hrace %1");
 		m.Set("Zadna pozvanka", "Zadna pozvanka");
@@ -816,11 +817,11 @@ class OS_LangData
 		m.Set("Zadej cenu.", "Zadej cenu.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Osobni garaze jsou na serveru vypnute.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Tvoje garaz: %1 / %2   (%3 m)");
-		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.");
 	}
 
 	protected static void Fill_cs_5(map<string, string> m)
 	{
+		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Garaz je i na mape. Dojdi k ni a pouzij klavesu B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Nemas osobni garaz. Postav ji tam, kde stojis.");
 		m.Set("Cena: %1 %2", "Cena: %1 %2");
@@ -1365,6 +1366,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Error while saving the garage.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Car retrieved - it's waiting at the parking spot.");
 		m.Set("Neznamy hrac", "Unknown player");
+		m.Set("Spunty: %1 %", "Earplugs: %1 %");
 		m.Set("Zdravi", "Health");
 		m.Set("Jidlo", "Food");
 		m.Set("Voda", "Water");
@@ -1499,11 +1501,11 @@ class OS_LangData
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Group account: %1%2 (deposit / withdraw at an ATM)");
 		m.Set("Maximum mist (%1)", "Maximum slots (%1)");
-		m.Set("Koupit dalsi misto (%1%2)", "Buy another slot (%1%2)");
 	}
 
 	protected static void Fill_en_4(map<string, string> m)
 	{
+		m.Set("Koupit dalsi misto (%1%2)", "Buy another slot (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Invite to group %1");
 		m.Set("od hrace %1", "from player %1");
 		m.Set("Zadna pozvanka", "No invite");
@@ -1653,11 +1655,11 @@ class OS_LangData
 		m.Set("Zadej cenu.", "Enter a price.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Personal garages are disabled on the server.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Your garage: %1 / %2   (%3 m)");
-		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "You are at the garage - key B = store / retrieve vehicle.");
 	}
 
 	protected static void Fill_en_5(map<string, string> m)
 	{
+		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "You are at the garage - key B = store / retrieve vehicle.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "The garage is also on the map. Go there and use key B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "You have no personal garage. Build it where you are standing.");
 		m.Set("Cena: %1 %2", "Price: %1 %2");
@@ -2202,6 +2204,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Fehler beim Speichern der Garage.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Auto abgeholt - es steht auf dem Parkplatz.");
 		m.Set("Neznamy hrac", "Unbekannter Spieler");
+		m.Set("Spunty: %1 %", "Ohrstöpsel: %1 %");
 		m.Set("Zdravi", "Gesundheit");
 		m.Set("Jidlo", "Essen");
 		m.Set("Voda", "Wasser");
@@ -2336,11 +2339,11 @@ class OS_LangData
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Gruppenkonto: %1%2 (Ein-/Auszahlung am Geldautomaten)");
 		m.Set("Maximum mist (%1)", "Maximale Plätze (%1)");
-		m.Set("Koupit dalsi misto (%1%2)", "Weiteren Platz kaufen (%1%2)");
 	}
 
 	protected static void Fill_de_4(map<string, string> m)
 	{
+		m.Set("Koupit dalsi misto (%1%2)", "Weiteren Platz kaufen (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Einladung in die Gruppe %1");
 		m.Set("od hrace %1", "von Spieler %1");
 		m.Set("Zadna pozvanka", "Keine Einladung");
@@ -2490,11 +2493,11 @@ class OS_LangData
 		m.Set("Zadej cenu.", "Gib einen Preis ein.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Eigene Garagen sind auf dem Server deaktiviert.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Deine Garage: %1 / %2   (%3 m)");
-		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Du bist an der Garage - Taste B = Fahrzeug einlagern / abholen.");
 	}
 
 	protected static void Fill_de_5(map<string, string> m)
 	{
+		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Du bist an der Garage - Taste B = Fahrzeug einlagern / abholen.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Die Garage ist auch auf der Karte. Geh hin und drück Taste B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Du hast keine eigene Garage. Bau sie dort, wo du stehst.");
 		m.Set("Cena: %1 %2", "Preis: %1 %2");
@@ -3039,6 +3042,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Błąd przy zapisie garażu.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Pojazd odebrany - stoi na parkingu.");
 		m.Set("Neznamy hrac", "Nieznany gracz");
+		m.Set("Spunty: %1 %", "Zatyczki: %1 %");
 		m.Set("Zdravi", "Zdrowie");
 		m.Set("Jidlo", "Jedzenie");
 		m.Set("Voda", "Woda");
@@ -3173,11 +3177,11 @@ class OS_LangData
 		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Konto grupy: %1%2 (wpłata / wypłata w bankomacie)");
 		m.Set("Maximum mist (%1)", "Maksimum miejsc (%1)");
-		m.Set("Koupit dalsi misto (%1%2)", "Kup kolejne miejsce (%1%2)");
 	}
 
 	protected static void Fill_pl_4(map<string, string> m)
 	{
+		m.Set("Koupit dalsi misto (%1%2)", "Kup kolejne miejsce (%1%2)");
 		m.Set("Pozvanka do skupiny %1", "Zaproszenie do grupy %1");
 		m.Set("od hrace %1", "od gracza %1");
 		m.Set("Zadna pozvanka", "Brak zaproszeń");
@@ -3327,11 +3331,11 @@ class OS_LangData
 		m.Set("Zadej cenu.", "Wpisz cenę.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Własne garaże są na serwerze wyłączone.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Twój garaż: %1 / %2   (%3 m)");
-		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jesteś przy garażu - klawisz B = zaparkuj / odbierz pojazd.");
 	}
 
 	protected static void Fill_pl_5(map<string, string> m)
 	{
+		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jesteś przy garażu - klawisz B = zaparkuj / odbierz pojazd.");
 		m.Set("Garaz je i na mape. Dojdi k ni a pouzij klavesu B.", "Garaż jest też na mapie. Idź do niego i użyj klawisza B.");
 		m.Set("Nemas osobni garaz. Postav ji tam, kde stojis.", "Nie masz własnego garażu. Zbuduj go tam, gdzie stoisz.");
 		m.Set("Cena: %1 %2", "Cena: %1 %2");

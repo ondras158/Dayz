@@ -14,6 +14,9 @@
 			<input name="UAOSSkillsMenu" loc="Dovednosti (OS)" />
 			<input name="UAOSHudToggle" loc="Skryt / zobrazit HUD (OS)" />
 			<input name="UAOSEmoteMenu" loc="Emoce a spanek (OS)" />
+			<input name="UAOSEarplugs" loc="Spunty do usi (OS)" />
+			<input name="UAOSEarplugsQuieter" loc="Spunty - tissi (OS)" />
+			<input name="UAOSEarplugsLouder" loc="Spunty - hlasitejsi (OS)" />
 		</actions>
 		<sorting name="os_core" loc="OS Core">
 			<input name="UAOSTraderMenu" />
@@ -28,6 +31,9 @@
 			<input name="UAOSSkillsMenu" />
 			<input name="UAOSHudToggle" />
 			<input name="UAOSEmoteMenu" />
+			<input name="UAOSEarplugs" />
+			<input name="UAOSEarplugsQuieter" />
+			<input name="UAOSEarplugsLouder" />
 		</sorting>
 	</inputs>
 	<preset>
@@ -66,6 +72,15 @@
 		</input>
 		<input name="UAOSEmoteMenu">
 			<btn name="kL" />
+		</input>
+		<input name="UAOSEarplugs">
+			<btn name="kN" />
+		</input>
+		<input name="UAOSEarplugsQuieter">
+			<btn name="kNext" />
+		</input>
+		<input name="UAOSEarplugsLouder">
+			<btn name="kPrior" />
 		</input>
 	</preset>
 </modded_inputs>

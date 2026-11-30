@@ -6,6 +6,13 @@ modded class MissionGameplay
 		OS_Client.Start();
 	}
 
+	override void OnMissionFinish()
+	{
+		if (OS_Client.Get())
+			OS_Client.Get().OnMissionFinish();
+		super.OnMissionFinish();
+	}
+
 	override void OnUpdate(float timeslice)
 	{
 		super.OnUpdate(timeslice);

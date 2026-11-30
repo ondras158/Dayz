@@ -45,6 +45,7 @@ class OS_Client
 	protected ref OS_CookMenu m_CookMenu;
 	protected ref OS_SkillsMenu m_SkillsMenu;
 	protected ref OS_MarketMenu m_MarketMenu;
+	protected ref OS_Earplugs m_Earplugs = new OS_Earplugs();
 
 	void OnFrame()
 	{
@@ -56,6 +57,15 @@ class OS_Client
 		OS_ClientAnim.Update();
 		m_Freecam.Update(g_Game.GetDeltaT());
 		OS_ClientPlanes.Update(g_Game.GetDeltaT());
+		m_Earplugs.Update(m_Placer.IsActive());
+	}
+
+	//! odpojení ze serveru - vrátit hlasitost (špunty)
+	void OnMissionFinish()
+	{
+		if (m_Earplugs)
+			m_Earplugs.Destroy();
+		OS_ClientPlanes.Clear();
 	}
 
 	void OpenEmotes()
@@ -115,6 +125,8 @@ class OS_Client
 		if (m_Placer)
 			m_Placer.Destroy();
 		OS_ClientPlanes.Clear();
+		if (m_Earplugs)
+			m_Earplugs.Destroy();
 		DayZGame.Event_OnRPC.Remove(OnRPC);
 	}
 

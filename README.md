@@ -50,7 +50,9 @@ Každý server (mapa) má vlastní profilovou složku, takže můžeš mít víc
 | **O** | Dovednosti (úroveň, zkušenosti, vylepšování statů) |
 | **M** | Mapa (i bez mapy v inventáři) – PvP zóny, safe zóny, base, spoluhráči, garáž, farma |
 | **F** (při pohledu) | Zamknout / odemknout vozidlo; u kódového zámku *Odemknout / Zamknout (skupina)*; u vlajky *Base*; u ohně *Vařit podle receptu*; u stanu *Nastavit spawn zde* |
-| **Y / N** | Uložit / zrušit místo spawnu vozidla |
+| **N** | Špunty do uší – zapnout / vypnout (vpravo nahoře značka „Špunty: 30 %“) |
+| **Page Down / Page Up** | Se špunty tišší / hlasitější po 10 % (100 % až 5 %), úroveň se pamatuje |
+| **Y / N** | Uložit / zrušit místo spawnu vozidla (při umísťování N špunty nepřepíná) |
 | **Home** | Admin menu (jen admini) |
 | **End** | Admin freecam (jen admini) |
 
@@ -835,6 +837,7 @@ Chybu z logu mi pošli a opravím ji.
   Lékárna, Železářství, Zahradnictví, Výkupna úrody, Rybář, Řezník, Lovec, Autodíly), volby `PlayersCanBuy`,
   `PlayersCanSell`, `Items`, `FarmProduce`; vojenské věci rozdělené mezi oblečení a zbraně, granáty u munice,
   nábytek, stany a elektronika ve stavbě, alkohol v jídle, drogy na černém trhu.
+- **Špunty do uší:** N ztlumí zvuky hry (5–100 %, Page Up/Down), značka na obrazovce, hlasitost se vrátí po vypnutí i odpojení.
 - **Bazar hráčů:** prodej věcí a aut mezi hráči za vlastní cenu, i offline.
 - **Peníze:** bankovky jako předmět (1–5000, realistický potisk s „OS CORE“), měna podle nastavení (EUR výchozí),
   bankomaty s vkladem, výběrem, převody hráčům (i offline) a účtem skupiny.
