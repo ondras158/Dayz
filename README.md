@@ -13,6 +13,7 @@ serveru – mód se kvůli jiné mapě nemusí znovu balit.
 | `OS_Core/` | **Mód** (zdroj pro `.pbo`) – všechno popsané níže |
 | `OS_Core_Expansion/` | Volitelný doplněk pro **Expansion BaseBuilding** (skupiny = členové území), samostatné `.pbo` |
 | `OS_Core_ExpansionAI/` | Volitelný doplněk pro **Expansion AI** (opravy výhledu, hlídky, útoky, stráže airdropů), samostatné `.pbo` |
+| `OS_BaseBuilding/` | Volitelný doplněk **stavění domů** z dílů (základ, zeď, dveře, okno, podlaha, schody) ve 4 materiálech, samostatné `.pbo` – **TESTOVACÍ VERZE** |
 | `lang/` | Překlady (`cs`, `en`, `de`, `pl`) – zdroj pro vestavěné texty módu |
 | `economy/`, `tools/tune_economy.py` | Úprava spawnování zbraní a aut (types.xml, events.xml) |
 | `spawnpoints/`, `tools/generate_spawnpoints.py` | Generátor vanilla spawn bodů (`cfgplayerspawnpoints.xml`) z CSV |
@@ -133,7 +134,10 @@ OS_Core_Expansion/                 doplněk pro Expansion BaseBuilding (vlastní
    └── Keys/<jméno>.bikey
    ```
 4. Pokud máš **Expansion AI**, zabal stejně i složku `OS_Core_ExpansionAI` (prefix `OS_Core_ExpansionAI`).
-5. Pokud máš **Expansion BaseBuilding**, zabal stejně i složku `OS_Core_Expansion`
+5. Stavění domů: zabal složku `OS_BaseBuilding` (prefix `OS_BaseBuilding`). Navíc nech v Addon Builderu
+   binarizovat **modely** – do seznamu souborů ke zkopírování nic nepřidávej, `*.p3d` a `model.cfg` ve složce
+   `data` zbinarizuje sám (*Binarize* zaškrtnuté). Viz *Doplněk stavění domů* níže.
+6. Pokud máš **Expansion BaseBuilding**, zabal stejně i složku `OS_Core_Expansion`
    (prefix `OS_Core_Expansion`) do `@OS_Core\Addons`. Bez Expansionu ho vynech (viz níže).
 
 ### 2. Instalace na server
@@ -799,6 +803,41 @@ nejvíc vadí, a řídí vojáky z OS_Core. Nastavení `$profile:OS_Core/Expansi
   - Admin nástroje: *Vyslat konvoj*.
 - Přesnost, poškození a další chování dál nastavuješ v nastavení Expansion AI (`AISettings.json`).
 
+### Doplněk stavění domů (OS_BaseBuilding) – TESTOVACÍ VERZE
+Vlastní stavění domů z dílů, nezávislé na Expansionu. Potřebuje OS_Core (zabal do `@OS_Core\Addons`,
+prefix `OS_BaseBuilding`). **Je to první testovací verze** – modely dílů jsou vygenerované skriptem
+`tools/gen_basebuilding.py` (jednoduché kvádry ve formátu Object Builderu) a zatím nebyly vyzkoušené ve hře.
+
+**Jak se staví**
+1. Vezmi do rukou **Stavební plán** (`OS_BB_Plan` – přidej ho do obchodu, výbavy nebo spawni adminem).
+2. Před tebou se ukáže modrý plánek dílu. **T** = další díl, **R** = otočit o 90°, **Y** = položit plán.
+   Plánek se sám **přichytí** k už postaveným dílům (zeď na hranu základu, podlaha na zdi, další základ vedle…).
+   Volně (bez přichycení) jde položit jen základ; červený = tady nejde.
+3. Na položený plán se podívej, vezmi do rukou **nástroj** (kladivo, sekera… – `Tools`) a dej **F → Postavit: Dřevo**.
+   Materiál se bere z inventáře a ze země do 3 m (`MaterialSearchRadius`).
+4. Stejně **F → Vylepšit na: Kámen / Kov / Beton**.
+5. Dveře: **F → Otevřít / Zavřít dveře** – jen majitel, jeho skupina a kdo smí do base (pro ostatní zamčeno).
+6. **F → Rozebrat** (plán se stavebním plánem v ruce, postavený díl s nástrojem).
+
+**Díly** (buňka 4 × 4 m, zeď 3 m vysoká): základ (s nohama do svahu), zeď, zeď s dveřmi, zeď s oknem,
+podlaha / strop, podlaha s otvorem na schody, schody (na další patro).
+
+**Nastavení** `$profile:OS_Core/BaseBuilding.json`
+- `RequireOwnBase` (stavět jen ve vlastní base u vlajky nebo base skupiny), `MaxPartsPerBase` (400), `MaxPlaceDistance`.
+- `Tiers` – materiály: název, `Texture` (cesta k `.paa` nebo barva `#(argb,8,8,3)color(r,g,b,1,co)`), `Material` (`.rvmat`)
+  a `Costs` (cena za jednu zeď, např. dřevo = 6× `WoodenPlank` + 12× `Nail`). `CostFoundation` (2×), `CostFloor`,
+  `CostStairs`, `CostWall` = násobky ceny podle dílu.
+- `Tools` – čím se staví, `DismantleNeedsTool`, `PlanTexture`.
+- Stavby se ukládají do `BaseBuildingParts.json` a po restartu se znovu postaví.
+
+**Co ještě není (další etapy):** raid / poškození podle materiálu, kódový zámek na dveře, další velikosti dílů
+(2 × 2, 6 × 6, poloviční zdi), střecha se sklonem, brány, poklopy. Výchozí vzhled jsou jednobarevné plochy
+– skutečné textury dřeva / cihel nastavíš v `Tiers`.
+
+**Co vyzkoušet a poslat:** jestli Addon Builder modely zabalí bez chyb, jestli jsou díly vidět, jestli mají kolize
+(nejde projít zdí), jestli jde chodit po podlaze a schodech a jestli se otevírají dveře. Při chybě pošli log
+Addon Builderu a `script_*.log`.
+
 ### Doplněk pro Expansion BaseBuilding (OS_Core_Expansion)
 Mód má vlastní systém base na **vanilla vlajce** (viz *Base u vlajky*), který Expansion nepotřebuje.
 Pokud ale na serveru používáš **Expansion BaseBuilding** (stavění jen u územní vlajky Expansion), je tu
@@ -838,6 +877,7 @@ Chybu z logu mi pošli a opravím ji.
   `PlayersCanSell`, `Items`, `FarmProduce`; vojenské věci rozdělené mezi oblečení a zbraně, granáty u munice,
   nábytek, stany a elektronika ve stavbě, alkohol v jídle, drogy na černém trhu.
 - **Špunty do uší:** N ztlumí zvuky hry (5–100 %, Page Up/Down), značka na obrazovce, hlasitost se vrátí po vypnutí i odpojení.
+- **Stavění domů (doplněk OS_BaseBuilding, test):** plán → přichytávání → stavba dřevo / kámen / kov / beton, dveře, ukládání.
 - **Bazar hráčů:** prodej věcí a aut mezi hráči za vlastní cenu, i offline.
 - **Peníze:** bankovky jako předmět (1–5000, realistický potisk s „OS CORE“), měna podle nastavení (EUR výchozí),
   bankomaty s vkladem, výběrem, převody hráčům (i offline) a účtem skupiny.

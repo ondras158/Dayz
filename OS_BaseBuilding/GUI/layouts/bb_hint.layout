@@ -1,0 +1,50 @@
+FrameWidgetClass OS_BBHint {
+ ignorepointer 1
+ position 0 120
+ size 720 58
+ halign center_ref
+ valign bottom_ref
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+  PanelWidgetClass Bg {
+   position 0 0
+   size 720 58
+   hexactpos 1
+   vexactpos 1
+   hexactsize 1
+   vexactsize 1
+   ignorepointer 1
+   color 0 0 0 0.55
+   style rover_sim_colorable
+  }
+  TextWidgetClass Title {
+   position 10 2
+   size 700 28
+   hexactpos 1
+   vexactpos 1
+   hexactsize 1
+   vexactsize 1
+   ignorepointer 1
+   text ""
+   font "gui/fonts/metron"
+   "text halign" center
+   "text valign" center
+  }
+  TextWidgetClass Keys {
+   position 10 30
+   size 700 24
+   hexactpos 1
+   vexactpos 1
+   hexactsize 1
+   vexactsize 1
+   ignorepointer 1
+   text ""
+   font "gui/fonts/metron"
+   "text halign" center
+   "text valign" center
+  }
+ }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<modded_inputs>
+	<inputs>
+		<actions>
+			<input name="UAOSBuildNext" loc="Stavba - dalsi dil (OS)" />
+			<input name="UAOSBuildRotate" loc="Stavba - otocit (OS)" />
+			<input name="UAOSBuildPlace" loc="Stavba - polozit plan (OS)" />
+		</actions>
+		<sorting name="os_basebuilding" loc="OS Base Building">
+			<input name="UAOSBuildNext" />
+			<input name="UAOSBuildRotate" />
+			<input name="UAOSBuildPlace" />
+		</sorting>
+	</inputs>
+	<preset>
+		<input name="UAOSBuildNext">
+			<btn name="kT" />
+		</input>
+		<input name="UAOSBuildRotate">
+			<btn name="kR" />
+		</input>
+		<input name="UAOSBuildPlace">
+			<btn name="kY" />
+		</input>
+	</preset>
+</modded_inputs>
