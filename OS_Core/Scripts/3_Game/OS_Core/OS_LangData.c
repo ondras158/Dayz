@@ -870,9 +870,6 @@ class OS_LangData
 		m.Set("Vyzvednout (aut v garazi: %1)", "Vyzvednout (aut v garazi: %1)");
 		m.Set("Vyber auto.", "Vyber auto.");
 		m.Set("Vyber auto v garazi.", "Vyber auto v garazi.");
-		m.Set("Byl jsi pridan do uzemi %1 (skupina %2).", "Byl jsi pridan do uzemi %1 (skupina %2).");
-		m.Set("Uz nejsi ve skupine majitele, byl jsi odebran z uzemi %1.", "Uz nejsi ve skupine majitele, byl jsi odebran z uzemi %1.");
-		m.Set("Uzemi", "Uzemi");
 		m.Set("Konvoj", "Konvoj");
 		m.Set("Ozbrojeny konvoj vyjel: %1. Ma naklad - prepadnete ho!", "Ozbrojeny konvoj vyjel: %1. Ma naklad - prepadnete ho!");
 		m.Set("Konvoj dorazil do cile (%1).", "Konvoj dorazil do cile (%1).");
@@ -1743,9 +1740,6 @@ class OS_LangData
 		m.Set("Vyzvednout (aut v garazi: %1)", "Retrieve (cars in garage: %1)");
 		m.Set("Vyber auto.", "Select a car.");
 		m.Set("Vyber auto v garazi.", "Select a car in the garage.");
-		m.Set("Byl jsi pridan do uzemi %1 (skupina %2).", "You were added to territory %1 (group %2).");
-		m.Set("Uz nejsi ve skupine majitele, byl jsi odebran z uzemi %1.", "You are no longer in the owner's group, you were removed from territory %1.");
-		m.Set("Uzemi", "Territory");
 		m.Set("Konvoj", "Convoy");
 		m.Set("Ozbrojeny konvoj vyjel: %1. Ma naklad - prepadnete ho!", "An armed convoy has set out: %1. It carries cargo - ambush it!");
 		m.Set("Konvoj dorazil do cile (%1).", "The convoy reached its destination (%1).");
@@ -2616,9 +2610,6 @@ class OS_LangData
 		m.Set("Vyzvednout (aut v garazi: %1)", "Abholen (Autos in der Garage: %1)");
 		m.Set("Vyber auto.", "Wähle ein Auto.");
 		m.Set("Vyber auto v garazi.", "Wähle ein Auto in der Garage.");
-		m.Set("Byl jsi pridan do uzemi %1 (skupina %2).", "Du wurdest zum Gebiet %1 hinzugefügt (Gruppe %2).");
-		m.Set("Uz nejsi ve skupine majitele, byl jsi odebran z uzemi %1.", "Du bist nicht mehr in der Gruppe des Besitzers und wurdest aus dem Gebiet %1 entfernt.");
-		m.Set("Uzemi", "Gebiet");
 		m.Set("Konvoj", "Konvoi");
 		m.Set("Ozbrojeny konvoj vyjel: %1. Ma naklad - prepadnete ho!", "Ein bewaffneter Konvoi ist unterwegs: %1. Er hat Ladung - überfallt ihn!");
 		m.Set("Konvoj dorazil do cile (%1).", "Der Konvoi hat sein Ziel erreicht (%1).");
@@ -3489,9 +3480,6 @@ class OS_LangData
 		m.Set("Vyzvednout (aut v garazi: %1)", "Odbierz (pojazdów w garażu: %1)");
 		m.Set("Vyber auto.", "Wybierz pojazd.");
 		m.Set("Vyber auto v garazi.", "Wybierz pojazd w garażu.");
-		m.Set("Byl jsi pridan do uzemi %1 (skupina %2).", "Zostałeś dodany do terytorium %1 (grupa %2).");
-		m.Set("Uz nejsi ve skupine majitele, byl jsi odebran z uzemi %1.", "Nie jesteś już w grupie właściciela, zostałeś usunięty z terytorium %1.");
-		m.Set("Uzemi", "Terytorium");
 		m.Set("Konvoj", "Konwój");
 		m.Set("Ozbrojeny konvoj vyjel: %1. Ma naklad - prepadnete ho!", "Uzbrojony konwój wyruszył: %1. Wiezie ładunek - zaatakujcie go!");
 		m.Set("Konvoj dorazil do cile (%1).", "Konwój dotarł do celu (%1).");

@@ -11,7 +11,6 @@ serveru – mód se kvůli jiné mapě nemusí znovu balit.
 | Složka | Co to je |
 |---|---|
 | `OS_Core/` | **Mód** (zdroj pro `.pbo`) – všechno popsané níže |
-| `OS_Core_Expansion/` | Volitelný doplněk pro **Expansion BaseBuilding** (skupiny = členové území), samostatné `.pbo` |
 | `OS_Core_ExpansionAI/` | Volitelný doplněk pro **Expansion AI** (opravy výhledu, hlídky, útoky, stráže airdropů), samostatné `.pbo` |
 | `OS_BaseBuilding/` | Volitelný doplněk **stavění domů** z dílů (základ, zeď, dveře, okno, podlaha, schody) ve 4 materiálech, samostatné `.pbo` – **TESTOVACÍ VERZE** |
 | `lang/` | Překlady (`cs`, `en`, `de`, `pl`) – zdroj pro vestavěné texty módu |
@@ -115,7 +114,6 @@ OS_Core/
                   OS_SpawnPlacer.c obdélník pro nastavení místa vozidla
                   GUI/*.c          menu (spawn, admin, admin nástroje, obchod, vozidla, bankomat,
                                    skupina, garáž, farma, base)
-OS_Core_Expansion/                 doplněk pro Expansion BaseBuilding (vlastní .pbo)
 ```
 
 ### 1. Zabalení do .pbo
@@ -137,8 +135,6 @@ OS_Core_Expansion/                 doplněk pro Expansion BaseBuilding (vlastní
 5. Stavění domů: zabal složku `OS_BaseBuilding` (prefix `OS_BaseBuilding`). Navíc nech v Addon Builderu
    binarizovat **modely** – do seznamu souborů ke zkopírování nic nepřidávej, `*.p3d` a `model.cfg` ve složce
    `data` zbinarizuje sám (*Binarize* zaškrtnuté). Viz *Doplněk stavění domů* níže.
-6. Pokud máš **Expansion BaseBuilding**, zabal stejně i složku `OS_Core_Expansion`
-   (prefix `OS_Core_Expansion`) do `@OS_Core\Addons`. Bez Expansionu ho vynech (viz níže).
 
 ### 2. Instalace na server
 1. Zkopíruj `@OS_Core` do složky serveru.
@@ -843,25 +839,6 @@ podlaha / strop, podlaha s otvorem na schody, schody (na další patro).
 (nejde projít zdí), jestli jde chodit po podlaze a schodech a jestli se otevírají dveře. Při chybě pošli log
 Addon Builderu a `script_*.log`.
 
-### Doplněk pro Expansion BaseBuilding (OS_Core_Expansion)
-Mód má vlastní systém base na **vanilla vlajce** (viz *Base u vlajky*), který Expansion nepotřebuje.
-Pokud ale na serveru používáš **Expansion BaseBuilding** (stavění jen u územní vlajky Expansion), je tu
-samostatný doplněk **`OS_Core_Expansion`**, který propojí OS skupiny s územím Expansion.
-Zabal ho do vlastního PBO (prefix `OS_Core_Expansion`) a dej ho do stejného `@OS_Core\Addons`
-**jen pokud na serveru máš Expansion BaseBuilding**. Bez Expansionu ho nenahrávej, jinak se server nespustí.
-
-- Kdo je v OS skupině s **majitelem vlajky**, je automaticky **členem jeho území**. Může tam stavět,
-  rozebírat a používat garáž území. Funguje to pro všechny vlajky všech členů skupiny.
-  Vlastník a admini skupiny jsou v území **moderátoři**, běžní členové **členové**.
-- Kdo ze skupiny odejde nebo je vyhozen, je z území do pár sekund odebrán. Odebírá se jen ten,
-  koho přidal tenhle doplněk; hráče pozvané ručně přes menu vlajky to nechá být.
-- Nastavení `$profile:OS_Core/ExpansionTerritory.json`: `Enabled`, `SyncSeconds` (jak často
-  se kontroluje, výchozí 10 s), `RemoveWhenLeftGroup`, `NotifyPlayers`.
-- V nastavení Expansion `TerritorySettings.json` dej **`OnlyInviteGroupMember: 0`**. Jinak Expansion
-  chce k založení vlajky svoji vlastní skupinu (party) a s naší skupinou by vlajku nešlo založit.
-- Kódové zámky Expansion dál fungují na kód. Doplněk mění jen členství v území.
-- Hráč odebraný ze skupiny může do odpojení vidět území ve svém menu, server mu ale stavění už nepovolí.
-
 ### Souřadnice
 - Interaktivní mapa (např. iZurvive): zobrazuje `X / Y` → v konfigu `X` a `Z`.
 - Ve hře: admin menu → pole „Částka / souřadnice / poloměr“ → *Teleport na X Z* (ověříš si, kam bod vede),
@@ -906,7 +883,7 @@ Chybu z logu mi pošli a opravím ji.
 - **Admin:** admin menu + nástroje jako Community Online Tools (spawner, teleport z mapy, čas, počasí, ESP,
   neviditelnost, freecam, auta, zámky, base, vysvlečení, kick, ban/unban), přidávání adminů ve hře, hlavní admin.
 - **Jazyky:** čeština, angličtina, němčina, polština, vlastní jazyk a úprava všech textů v `Lang/*.json`.
-- **Expansion BaseBuilding:** doplněk `OS_Core_Expansion` (skupina = členové území).
+- **BaseBuildingPlus:** v base staví a rozebírá jen skupina, BBP díly nemizí, kódové zámky na BBP dveřích pro skupinu.
 
 ---
 

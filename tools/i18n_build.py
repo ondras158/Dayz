@@ -18,7 +18,7 @@ import re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LANG_DIR = os.path.join(ROOT, "lang")
 OUT = os.path.join(ROOT, "OS_Core", "Scripts", "3_Game", "OS_Core", "OS_LangData.c")
-SCRIPT_DIRS = [os.path.join(ROOT, "OS_Core", "Scripts"), os.path.join(ROOT, "OS_Core_Expansion", "Scripts"), os.path.join(ROOT, "OS_Core_ExpansionAI", "Scripts"), os.path.join(ROOT, "OS_BaseBuilding", "Scripts")]
+SCRIPT_DIRS = [os.path.join(ROOT, "OS_Core", "Scripts"), os.path.join(ROOT, "OS_Core_ExpansionAI", "Scripts"), os.path.join(ROOT, "OS_BaseBuilding", "Scripts")]
 LANGS = ["cs", "en", "de", "pl"]
 
 STR = r'"((?:\\.|[^"\\])*)"'
