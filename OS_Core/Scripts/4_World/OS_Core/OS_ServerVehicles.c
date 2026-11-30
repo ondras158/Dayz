@@ -599,12 +599,12 @@ class OS_ServerVehicles
 			Transport car = FindCar(player);
 			if (car)
 			{
-				if (car.OS_HasOwner())
+				if (OS_Vehicle.HasOwner(car))
 				{
 					ownerState = 2;
-					if (car.OS_GetOwnerId() == steamId)
+					if (OS_Vehicle.GetOwnerId(car) == steamId)
 						ownerState = 1;
-					else if (car.OS_GetGroupId() != 0 && car.OS_GetGroupId() == PlayerGroupId(steamId))
+					else if (OS_Vehicle.GetGroupId(car) != 0 && OS_Vehicle.GetGroupId(car) == PlayerGroupId(steamId))
 						ownerState = 3;
 				}
 				hasCar = true;
@@ -747,7 +747,7 @@ class OS_ServerVehicles
 
 		// plné nádrže (auta, lodě i helikoptéry - jen kapaliny, které vozidlo má) + majitel
 		FillAll(vehicle);
-		vehicle.OS_SetOwner(steamId);
+		OS_Vehicle.SetOwner(vehicle, steamId);
 		OS_Util.Notify(player, title, OS_T("Vozidlo je pripravene a patri tobe. Zamknes ho klavesou F."));
 		Print(OS_TAG + "AUTO " + OS_Util.PlayerName(player) + " koupil " + offer.ClassName + " za " + offer.Price.ToString());
 	}
@@ -884,7 +884,7 @@ class OS_ServerVehicles
 			OS_Util.Notify(player, OS_T("Servis"), OS_T("Zadne auto pobliz."));
 			return;
 		}
-		if (car.OS_HasOwner())
+		if (OS_Vehicle.HasOwner(car))
 		{
 			OS_Util.Notify(player, OS_T("Servis"), OS_T("Auto uz ma majitele."));
 			return;
@@ -897,7 +897,7 @@ class OS_ServerVehicles
 			return;
 		}
 
-		car.OS_SetOwner(steamId);
+		OS_Vehicle.SetOwner(car, steamId);
 		OS_Util.Notify(player, OS_T("Servis"), OS_T("Auto je tvoje. Zamknes ho u auta klavesou F."));
 		Print(OS_TAG + "AUTO " + OS_Util.PlayerName(player) + " prepsal na sebe " + car.GetType());
 	}
@@ -1002,11 +1002,11 @@ class OS_ServerVehicles
 		}
 
 		string steamId = OS_Util.SteamId(player);
-		if (m_Cfg.OnlyOwnerCanStore && car.OS_HasOwner() && car.OS_GetOwnerId() != steamId)
+		if (m_Cfg.OnlyOwnerCanStore && OS_Vehicle.HasOwner(car) && OS_Vehicle.GetOwnerId(car) != steamId)
 		{
 			// auto spoluhráče ze skupiny (nebo auto sdílené s mou skupinou) uložit jde
-			bool sharedWithMe = car.OS_GetGroupId() != 0 && car.OS_GetGroupId() == PlayerGroupId(steamId);
-			if (!sharedWithMe && (!m_Groups || !m_Groups.SameGroup(steamId, car.OS_GetOwnerId())))
+			bool sharedWithMe = OS_Vehicle.GetGroupId(car) != 0 && OS_Vehicle.GetGroupId(car) == PlayerGroupId(steamId);
+			if (!sharedWithMe && (!m_Groups || !m_Groups.SameGroup(steamId, OS_Vehicle.GetOwnerId(car))))
 			{
 				OS_Util.Notify(player, OS_T("Garaz"), OS_T("Tohle auto ti nepatri."));
 				return;
@@ -1062,9 +1062,9 @@ class OS_ServerVehicles
 		sv.Oil = car.GetFluidFractionScript(ETransportFluid.OIL);
 		sv.Brake = car.GetFluidFractionScript(ETransportFluid.BRAKE);
 		sv.Coolant = car.GetFluidFractionScript(ETransportFluid.COOLANT);
-		sv.OwnerId = car.OS_GetOwnerId();
-		sv.GroupId = car.OS_GetGroupId();
-		sv.Locked = car.OS_IsLocked();
+		sv.OwnerId = OS_Vehicle.GetOwnerId(car);
+		sv.GroupId = OS_Vehicle.GetGroupId(car);
+		sv.Locked = OS_Vehicle.IsLocked(car);
 		// auto ve skupinové garáži se automaticky přiřadí skupině
 		if (groupKey != "")
 		{
@@ -1159,10 +1159,10 @@ class OS_ServerVehicles
 		if (fromGroup && sv.OwnerId != "")
 			owner = sv.OwnerId;
 		if (sv.OwnerId != "" || fromGroup)
-			car.OS_SetOwner(owner);
+			OS_Vehicle.SetOwner(car, owner);
 		if (fromGroup)
-			car.OS_SetGroup(sv.GroupId);
-		car.OS_SetLocked(false);
+			OS_Vehicle.SetGroup(car, sv.GroupId);
+		OS_Vehicle.SetLocked(car, false);
 
 		OS_Util.Notify(player, OS_T("Garaz"), OS_T("Auto vyzvednuto - stoji na parkovisti."));
 		Print(OS_TAG + "GARAZ " + OS_Util.PlayerName(player) + " vyzvedl " + sv.ClassName + " (" + garageKey + ")");

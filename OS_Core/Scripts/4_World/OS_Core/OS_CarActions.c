@@ -54,7 +54,7 @@ class ActionOSLockCar : ActionInteractBase
 		{
 			groupId = OS_ClientSettings.GroupId;
 		}
-		return car.OS_CanAccess(id, groupId);
+		return OS_Vehicle.CanAccess(car, id, groupId);
 	}
 
 	//! true = zamykat, false = odemykat
@@ -70,7 +70,7 @@ class ActionOSLockCar : ActionInteractBase
 			return false;
 		if (!IsInReach(player, target, UAMaxDistances.DEFAULT))
 			return false;
-		if (car.OS_IsLocked() == WantsLocked())
+		if (OS_Vehicle.IsLocked(car) == WantsLocked())
 			return false;
 		if (!HasAccess(player, car))
 			return false;
@@ -93,7 +93,7 @@ class ActionOSLockCar : ActionInteractBase
 		if (!car || !HasAccess(action_data.m_Player, car))
 			return;
 
-		car.OS_SetLocked(WantsLocked());
+		OS_Vehicle.SetLocked(car, WantsLocked());
 		if (WantsLocked())
 			OS_Util.Notify(action_data.m_Player, OS_T("Auto"), OS_T("Zamceno"), 3);
 		else
@@ -156,7 +156,7 @@ modded class ActionOpenCarDoorsOutside
 	override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
 	{
 		Transport car = Transport.Cast(target.GetParent());
-		if (car && car.OS_IsLocked())
+		if (car && OS_Vehicle.IsLocked(car))
 			return false;
 		return super.ActionCondition(player, target, item);
 	}

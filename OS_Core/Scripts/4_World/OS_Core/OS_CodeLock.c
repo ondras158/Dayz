@@ -42,7 +42,7 @@ modded class DigitalCodeLock
 		m_OS_OwnerId = steamId;
 		m_OS_OwnerHash = 0;
 		if (steamId != "")
-			m_OS_OwnerHash = Transport.OS_HashId(steamId);
+			m_OS_OwnerHash = OS_Hash.Id(steamId);
 		OS_RefreshGroup();
 	}
 
@@ -77,7 +77,7 @@ modded class DigitalCodeLock
 	{
 		if (!OS_HasOwner() || steamId == "")
 			return false;
-		if (Transport.OS_HashId(steamId) == m_OS_OwnerHash)
+		if (OS_Hash.Id(steamId) == m_OS_OwnerHash)
 			return true;
 		return groupId > 0 && groupId == m_OS_GroupId;
 	}

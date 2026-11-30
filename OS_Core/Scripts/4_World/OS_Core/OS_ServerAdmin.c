@@ -265,9 +265,9 @@ class OS_ServerAdmin
 			return;
 		}
 
-		best.OS_SetLocked(false);
-		OS_Util.Notify(admin, OS_T("Admin"), OS_F("Auto odemceno (majitel %1).", best.OS_GetOwnerId()));
-		Log(admin, "odemkl auto " + best.GetType() + " majitele " + best.OS_GetOwnerId());
+		OS_Vehicle.SetLocked(best, false);
+		OS_Util.Notify(admin, OS_T("Admin"), OS_F("Auto odemceno (majitel %1).", OS_Vehicle.GetOwnerId(best)));
+		Log(admin, "odemkl auto " + best.GetType() + " majitele " + OS_Vehicle.GetOwnerId(best));
 	}
 
 	//! arg = "x z" nebo "x y z"
