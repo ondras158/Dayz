@@ -162,8 +162,7 @@ modded class MapMenu
 		// stejnou klávesou mapu zavřít
 		if (m_OS_ByKey && g_Game.GetTickTime() - s_OS_OpenedAt > 0.3)
 		{
-			UAInput mapInput = GetUApi().GetInputByName("UAOSMap");
-			if (mapInput && mapInput.LocalPress())
+			if (OS_Keys.Pressed("UAOSMap"))
 			{
 				PlayerBase player = PlayerBase.Cast(g_Game.GetPlayer());
 				if (player)

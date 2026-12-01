@@ -51,17 +51,14 @@ class OS_Earplugs
 
 		if (!g_Game.GetUIManager().GetMenu() && g_Game.GetPlayer())
 		{
-			UAInput toggle = GetUApi().GetInputByName("UAOSEarplugs");
-			if (toggle && toggle.LocalPress() && !placerActive)
+			if (OS_Keys.Pressed("UAOSEarplugs") && !placerActive)
 				Toggle();
 
 			if (m_On)
 			{
-				UAInput quieter = GetUApi().GetInputByName("UAOSEarplugsQuieter");
-				UAInput louder = GetUApi().GetInputByName("UAOSEarplugsLouder");
-				if (quieter && quieter.LocalPress())
+				if (OS_Keys.Pressed("UAOSEarplugsQuieter"))
 					StepLevel(-1);
-				if (louder && louder.LocalPress())
+				if (OS_Keys.Pressed("UAOSEarplugsLouder"))
 					StepLevel(1);
 			}
 		}

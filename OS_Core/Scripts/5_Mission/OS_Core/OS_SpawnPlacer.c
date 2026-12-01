@@ -175,10 +175,10 @@ class OS_SpawnPlacer
 		if (m_Hint)
 			m_Hint.SetText(OS_T("MISTO PRO VOZIDLO (zelene) - postav se a otoc ve smeru jizdy.   Y = ulozit   N = zrusit   (zlute = dosavadni misto)"));
 
-		UAInput confirm = GetUApi().GetInputByName("UAOSPlaceConfirm");
-		UAInput cancel = GetUApi().GetInputByName("UAOSPlaceCancel");
+		bool confirmPressed = OS_Keys.Pressed("UAOSPlaceConfirm");
+		bool cancelPressed = OS_Keys.Pressed("UAOSPlaceCancel");
 
-		if (confirm && confirm.LocalPress())
+		if (confirmPressed)
 		{
 			ScriptRPC rpc = new ScriptRPC();
 			rpc.Write(m_Target);
@@ -188,7 +188,7 @@ class OS_SpawnPlacer
 			rpc.Send(null, OS_RPC_VEHICLE_SET_SPAWN, true, null);
 			Stop();
 		}
-		else if (cancel && cancel.LocalPress())
+		else if (cancelPressed)
 		{
 			Stop();
 		}

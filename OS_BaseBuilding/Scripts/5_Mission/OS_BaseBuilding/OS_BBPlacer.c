@@ -67,15 +67,13 @@ class OS_BBPlacer
 		if (m_SendCooldown > 0)
 			m_SendCooldown -= dt;
 
-		UAInput nextInput = GetUApi().GetInputByName("UAOSBuildNext");
-		if (nextInput && nextInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSBuildNext"))
 		{
 			m_KindIndex++;
 			if (m_KindIndex >= OS_BBKinds.All().Count())
 				m_KindIndex = 0;
 		}
-		UAInput rotateInput = GetUApi().GetInputByName("UAOSBuildRotate");
-		if (rotateInput && rotateInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSBuildRotate"))
 		{
 			m_Rotation += 90;
 			if (m_Rotation >= 360)
@@ -88,8 +86,7 @@ class OS_BBPlacer
 		UpdatePreview();
 		UpdateHint(kind);
 
-		UAInput placeInput = GetUApi().GetInputByName("UAOSBuildPlace");
-		if (placeInput && placeInput.LocalPress() && m_Valid && m_SendCooldown <= 0)
+		if (OS_Keys.Pressed("UAOSBuildPlace") && m_Valid && m_SendCooldown <= 0)
 		{
 			ScriptRPC rpc = new ScriptRPC();
 			rpc.Write(kind);

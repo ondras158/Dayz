@@ -20,48 +20,38 @@ modded class MissionGameplay
 		if (OS_Client.Get())
 			OS_Client.Get().OnFrame();
 
-		UAInput hudInput = GetUApi().GetInputByName("UAOSHudToggle");
-		if (hudInput && hudInput.LocalPress() && !g_Game.GetUIManager().GetMenu() && OS_Client.Get())
+		if (OS_Keys.Pressed("UAOSHudToggle") && !g_Game.GetUIManager().GetMenu() && OS_Client.Get())
 			OS_Client.Get().GetHud().ToggleHidden();
 
 		// klávesy jen když není otevřené žádné jiné menu (inventář, chat...)
 		if (g_Game.GetUIManager().GetMenu() || !g_Game.GetPlayer())
 			return;
 
-		UAInput traderInput = GetUApi().GetInputByName("UAOSTraderMenu");
-		if (traderInput && traderInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSTraderMenu"))
 			OS_Client.Get().RequestTrader();
 
-		UAInput farmInput = GetUApi().GetInputByName("UAOSFarmMenu");
-		if (farmInput && farmInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSFarmMenu"))
 			OS_Client.Get().RequestFarm();
 
-		UAInput garageInput = GetUApi().GetInputByName("UAOSGarageMenu");
-		if (garageInput && garageInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSGarageMenu"))
 			OS_Client.Get().RequestPersonalGarage();
 
-		UAInput groupInput = GetUApi().GetInputByName("UAOSGroupMenu");
-		if (groupInput && groupInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSGroupMenu"))
 			OS_Client.Get().RequestGroup();
 
-		UAInput adminInput = GetUApi().GetInputByName("UAOSAdminMenu");
-		if (adminInput && adminInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSAdminMenu"))
 			OS_Client.Get().RequestAdmin();
 
-		UAInput emoteInput = GetUApi().GetInputByName("UAOSEmoteMenu");
-		if (emoteInput && emoteInput.LocalPress() && OS_Client.Get())
+		if (OS_Keys.Pressed("UAOSEmoteMenu") && OS_Client.Get())
 			OS_Client.Get().OpenEmotes();
 
-		UAInput skillsInput = GetUApi().GetInputByName("UAOSSkillsMenu");
-		if (skillsInput && skillsInput.LocalPress())
+		if (OS_Keys.Pressed("UAOSSkillsMenu"))
 			OS_Client.SendToServer(OS_RPC_SKILLS_OPEN);
 
-		UAInput freecamInput = GetUApi().GetInputByName("UAOSFreecam");
-		if (freecamInput && freecamInput.LocalPress() && OS_ClientAdmin.IsAdmin && OS_Client.Get())
+		if (OS_Keys.Pressed("UAOSFreecam") && OS_ClientAdmin.IsAdmin && OS_Client.Get())
 			OS_Client.Get().GetFreecam().Toggle();
 
-		UAInput mapInput = GetUApi().GetInputByName("UAOSMap");
-		if (mapInput && mapInput.LocalPress() && OS_ClientZones.MapWithoutItem)
+		if (OS_Keys.Pressed("UAOSMap") && OS_ClientZones.MapWithoutItem)
 			OS_OpenMap();
 	}
 
