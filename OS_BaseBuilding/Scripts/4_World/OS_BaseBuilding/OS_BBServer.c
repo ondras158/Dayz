@@ -4,7 +4,7 @@
 class OS_BBSaved
 {
 	string Type;
-	vector Pos;
+	vector Position;
 	float Yaw;
 	int Tier;
 	string Owner;
@@ -74,7 +74,7 @@ class OS_BBServer
 		{
 			names.Insert(OS_T(tier.Name));
 			textures.Insert(tier.Texture);
-			materials.Insert(tier.Material);
+			materials.Insert(tier.Rvmat);
 		}
 		ScriptRPC rpc = new ScriptRPC();
 		rpc.Write(names);
@@ -412,7 +412,7 @@ class OS_BBServer
 			if (!saved || saved.Type == "")
 				continue;
 			// stejný díl už na místě je (uložila ho hra) - jen ho převezmi
-			OS_BB_Base existing = FindExisting(saved.Type, saved.Pos);
+			OS_BB_Base existing = FindExisting(saved.Type, saved.Position);
 			if (existing)
 			{
 				existing.m_OS_Owner = saved.Owner;
@@ -422,7 +422,7 @@ class OS_BBServer
 			}
 			else
 			{
-				Spawn(saved.Type, saved.Pos, saved.Yaw, saved.Tier, saved.Owner, saved.Door);
+				Spawn(saved.Type, saved.Position, saved.Yaw, saved.Tier, saved.Owner, saved.Door);
 			}
 			count++;
 		}
@@ -456,7 +456,7 @@ class OS_BBServer
 			}
 			OS_BBSaved saved = new OS_BBSaved();
 			saved.Type = part.GetType();
-			saved.Pos = part.GetPosition();
+			saved.Position = part.GetPosition();
 			saved.Yaw = part.GetOrientation()[0];
 			saved.Tier = part.OS_GetTier();
 			saved.Owner = part.m_OS_Owner;

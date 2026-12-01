@@ -64,7 +64,7 @@ class OS_AdminMenu : OS_MenuBase
 		Refresh();
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_PlayerList)
 			return;

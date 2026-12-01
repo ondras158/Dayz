@@ -65,7 +65,7 @@ class OS_Hud
 		w.SetText(text);
 		if (color != 0)
 			w.SetColor(color);
-		w.SetTextOutline(1);
+		w.SetOutline(1);
 	}
 
 	//! pruh 0..1, barva podle hodnoty (nebo pevná)

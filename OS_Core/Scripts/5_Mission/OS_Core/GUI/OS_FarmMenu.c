@@ -131,7 +131,7 @@ class OS_FarmMenu : OS_MenuBase
 			w.SetText(text);
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_Data)
 			return;
@@ -313,7 +313,7 @@ class OS_FarmMenu : OS_MenuBase
 			else
 			{
 				SendAction(OS_FarmAction.COLLECT, m_Data.StoredClasses[stored], -1);
-				OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_THUMB);
+				OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_THUMB);
 			}
 			return true;
 		}
@@ -340,7 +340,7 @@ class OS_FarmMenu : OS_MenuBase
 		if (w == m_BtnCollectAll)
 		{
 			SendAction(OS_FarmAction.COLLECT_ALL, "", 0);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_THUMB);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_THUMB);
 			return true;
 		}
 		if (w == m_BtnClose)

@@ -2,7 +2,7 @@
 
 class OS_PendingSpawn
 {
-	PlayerBase Player;
+	PlayerBase SpawnPlayer;
 	float Created;
 	float LastSent = -100;
 	bool Acked;
@@ -58,7 +58,7 @@ class OS_ServerSpawns
 			return;
 
 		OS_PendingSpawn pending = new OS_PendingSpawn();
-		pending.Player = player;
+		pending.SpawnPlayer = player;
 		pending.Created = Now();
 		m_Pending.Insert(pending);
 
@@ -77,7 +77,7 @@ class OS_ServerSpawns
 			OS_PendingSpawn pending = m_Pending[i];
 
 			bool expired = false;
-			if (!pending.Player || !pending.Player.IsAlive())
+			if (!pending.SpawnPlayer || !pending.SpawnPlayer.IsAlive())
 				expired = true;
 			else if (!pending.Acked && now - pending.Created > MAX_WAIT_FOR_CLIENT)
 				expired = true;
@@ -93,7 +93,7 @@ class OS_ServerSpawns
 			if (!pending.Acked && now - pending.LastSent >= RESEND_SECONDS)
 			{
 				pending.LastSent = now;
-				SendMenu(pending.Player);
+				SendMenu(pending.SpawnPlayer);
 			}
 		}
 	}
@@ -133,7 +133,7 @@ class OS_ServerSpawns
 
 		for (int i = 0; i < m_Pending.Count(); i++)
 		{
-			PlayerBase player = m_Pending[i].Player;
+			PlayerBase player = m_Pending[i].SpawnPlayer;
 			if (player && player.GetIdentity() && player.GetIdentity().GetId() == sender.GetId())
 				return i;
 		}
@@ -143,10 +143,10 @@ class OS_ServerSpawns
 	protected void Finish(int index)
 	{
 		OS_PendingSpawn pending = m_Pending[index];
-		if (pending.Player)
+		if (pending.SpawnPlayer)
 		{
-			pending.Player.m_OS_SpawnProtect = false;
-			pending.Player.OS_RefreshDamage();
+			pending.SpawnPlayer.m_OS_SpawnProtect = false;
+			pending.SpawnPlayer.OS_RefreshDamage();
 		}
 		m_Pending.Remove(index);
 	}
@@ -174,7 +174,7 @@ class OS_ServerSpawns
 			if (index < 0)
 				return true;
 
-			PlayerBase player = m_Pending[index].Player;
+			PlayerBase player = m_Pending[index].SpawnPlayer;
 			if (m_Pending[index].HasBed)
 			{
 				if (zoneIndex == 0)

@@ -125,7 +125,7 @@ class OS_VehicleMenu : OS_MenuBase
 			w.Show(visible);
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_Data)
 			return;

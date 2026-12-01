@@ -40,11 +40,11 @@ class OS_BedsData
 class OS_SavedItem
 {
 	string Type;
-	string Slot;                 // slot přílohy ("" = v nákladu)
+	string SlotName;                 // slot přílohy ("" = v nákladu)
 	float Quantity = -1;
 	float Health = -1;
 	int Ammo = -1;
-	int Liquid = -1;
+	int LiquidType = -1;
 	ref array<ref OS_SavedItem> Items = new array<ref OS_SavedItem>;   // přílohy a obsah
 }
 

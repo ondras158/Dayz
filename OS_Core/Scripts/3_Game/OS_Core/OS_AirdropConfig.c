@@ -21,7 +21,7 @@ class OS_AirdropItem
 	string Items;             // classname, víc možností oddělených | (náhodně jedna)
 	float Chance = 1;         // šance 0..1
 	int Count = 1;
-	ref array<string> Attachments = new array<string>;   // např. zásobník a optika ke zbrani
+	ref array<string> AttachItems = new array<string>;   // např. zásobník a optika ke zbrani
 
 	void OS_AirdropItem(string items = "", float chance = 1, int count = 1)
 	{
@@ -86,7 +86,7 @@ class OS_AirdropConfig
 
 		OS_AirdropLoot military = new OS_AirdropLoot("Vojensky", 3);
 		OS_AirdropItem rifle = military.Add("M4A1|AKM|SVD|FAL", 1);
-		rifle.Attachments.Insert("ACOGOptic");
+		rifle.AttachItems.Insert("ACOGOptic");
 		military.Add("Mag_STANAG_30Rnd|Mag_AKM_30Rnd|Mag_SVD_10Rnd|Mag_FAL_20Rnd", 1, 2);
 		military.Add("AmmoBox_556x45_20Rnd|AmmoBox_762x39_20Rnd|AmmoBox_762x54_20Rnd|AmmoBox_308Win_20Rnd", 1, 3);
 		military.Add("PlateCarrierVest|PressVest_Blue", 0.6);

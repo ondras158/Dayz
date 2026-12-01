@@ -55,7 +55,7 @@ class OS_PersonalGarageMenu : OS_MenuBase
 		return Math.Sqrt(dx * dx + dz * dz);
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		bool near = DistanceToGarage() <= m_Radius;
 

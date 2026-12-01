@@ -23,14 +23,14 @@ class OS_BBTier
 {
 	string Name;
 	string Texture;                  // textura dílu (cesta .paa nebo #(argb,8,8,3)color(r,g,b,1,co))
-	string Material;                 // .rvmat ("" = výchozí)
+	string Rvmat;                    // .rvmat ("" = výchozí)
 	ref array<ref OS_BBCost> Costs = new array<ref OS_BBCost>;   // cena za zeď 4 x 3 m
 
 	void OS_BBTier(string name = "", string texture = "", string material = "")
 	{
 		Name = name;
 		Texture = texture;
-		Material = material;
+		Rvmat = material;
 	}
 
 	OS_BBTier Cost(string item, int count)

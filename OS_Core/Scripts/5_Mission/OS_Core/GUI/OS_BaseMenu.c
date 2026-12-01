@@ -62,7 +62,7 @@ class OS_BaseMenu : OS_MenuBase
 			w.SetText(text);
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_Data)
 			return;
@@ -128,12 +128,12 @@ class OS_BaseMenu : OS_MenuBase
 		if (name == "BtnFound")
 		{
 			Send(OS_BaseAction.FOUND);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_SALUTE);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_SALUTE);
 		}
 		else if (name == "BtnUpgrade")
 		{
 			Send(OS_BaseAction.UPGRADE);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_SALUTE);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_SALUTE);
 		}
 		else if (name == "BtnRemove")
 			Send(OS_BaseAction.REMOVE);

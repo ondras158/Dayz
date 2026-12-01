@@ -2,7 +2,7 @@
 
 class OS_ActiveAirdrop
 {
-	EntityAI Container;
+	EntityAI Crate;
 	string Name;
 	vector Target;          // místo dopadu
 	float Height;           // aktuální výška nad zemí
@@ -81,7 +81,7 @@ class OS_ServerAirdrops
 		}
 		foreach (OS_ActiveAirdrop drop : m_Active)
 		{
-			if (!drop || !drop.Container)
+			if (!drop || !drop.Crate)
 				continue;
 			names.Insert(OS_F("Airdrop: %1", OS_T(drop.Name)));
 			xs.Insert(drop.Target[0]);
@@ -198,7 +198,7 @@ class OS_ServerAirdrops
 		}
 
 		OS_ActiveAirdrop drop = new OS_ActiveAirdrop();
-		drop.Container = container;
+		drop.Crate = container;
 		drop.Name = name;
 		drop.Target = ground;
 		drop.Height = m_Cfg.DropHeight;
@@ -251,7 +251,7 @@ class OS_ServerAirdrops
 				EntityAI item = container.GetInventory().CreateInInventory(type);
 				if (!item)
 					continue;
-				foreach (string attachment : entry.Attachments)
+				foreach (string attachment : entry.AttachItems)
 				{
 					item.GetInventory().CreateAttachment(attachment);
 				}
@@ -285,8 +285,8 @@ class OS_ServerAirdrops
 	{
 		drop.Landed = true;
 		drop.LandedAt = g_Game.GetTickTime();
-		drop.Container.SetPosition(drop.Target);
-		drop.Container.PlaceOnSurface();
+		drop.Crate.SetPosition(drop.Target);
+		drop.Crate.PlaceOnSurface();
 
 		if (m_Cfg.SmokeClass != "")
 		{
@@ -337,7 +337,7 @@ class OS_ServerAirdrops
 		for (int i = m_Active.Count() - 1; i >= 0; i--)
 		{
 			OS_ActiveAirdrop drop = m_Active[i];
-			if (!drop || !drop.Container)
+			if (!drop || !drop.Crate)
 			{
 				m_Active.Remove(i);
 				RefreshMaps();
@@ -352,14 +352,14 @@ class OS_ServerAirdrops
 				}
 				else
 				{
-					drop.Container.SetPosition(drop.Target + Vector(0, drop.Height, 0));
-					drop.Container.SetOrientation(Vector(drop.Height * 3, 0, 0));
+					drop.Crate.SetPosition(drop.Target + Vector(0, drop.Height, 0));
+					drop.Crate.SetOrientation(Vector(drop.Height * 3, 0, 0));
 				}
 				continue;
 			}
 			if (g_Game.GetTickTime() - drop.LandedAt > m_Cfg.LifetimeMinutes * 60)
 			{
-				g_Game.ObjectDelete(drop.Container);
+				g_Game.ObjectDelete(drop.Crate);
 				m_Active.Remove(i);
 				RefreshMaps();
 			}

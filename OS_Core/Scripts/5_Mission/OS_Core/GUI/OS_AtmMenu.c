@@ -85,7 +85,7 @@ class OS_AtmMenu : OS_MenuBase
 		Refresh();
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_Data)
 			return;
@@ -221,7 +221,7 @@ class OS_AtmMenu : OS_MenuBase
 				SendAction(OS_BankAction.DEPOSIT, amount);
 			else
 				SendAction(OS_BankAction.WITHDRAW, amount);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_NOD);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_NOD);
 			return true;
 		}
 		if (w == m_BtnGroupDeposit || w == m_BtnGroupWithdraw)
@@ -238,13 +238,13 @@ class OS_AtmMenu : OS_MenuBase
 		if (w == m_BtnDepositAll)
 		{
 			SendAction(OS_BankAction.DEPOSIT, -1);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_NOD);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_NOD);
 			return true;
 		}
 		if (w == m_BtnWithdrawAll)
 		{
 			SendAction(OS_BankAction.WITHDRAW, -1);
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_NOD);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_NOD);
 			return true;
 		}
 		if (w == m_BtnTransfer)

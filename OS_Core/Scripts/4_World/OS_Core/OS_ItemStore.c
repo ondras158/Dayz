@@ -6,7 +6,7 @@ class OS_ItemStore
 	{
 		OS_SavedItem saved = new OS_SavedItem();
 		saved.Type = item.GetType();
-		saved.Slot = slot;
+		saved.SlotName = slot;
 		saved.Health = item.GetHealth("", "");
 		ItemBase ib = ItemBase.Cast(item);
 		if (ib)
@@ -14,7 +14,7 @@ class OS_ItemStore
 			if (ib.HasQuantity())
 				saved.Quantity = ib.GetQuantity();
 			if (ib.GetLiquidType() > 0)
-				saved.Liquid = ib.GetLiquidType();
+				saved.LiquidType = ib.GetLiquidType();
 		}
 		Magazine mag = Magazine.Cast(item);
 		if (mag)
@@ -55,9 +55,9 @@ class OS_ItemStore
 		if (!saved || saved.Type == "")
 			return;
 		EntityAI item;
-		if (saved.Slot != "")
+		if (saved.SlotName != "")
 		{
-			int slotId = InventorySlots.GetSlotIdFromString(saved.Slot);
+			int slotId = InventorySlots.GetSlotIdFromString(saved.SlotName);
 			if (slotId != InventorySlots.INVALID)
 				item = parent.GetInventory().CreateAttachmentEx(saved.Type, slotId);
 		}
@@ -78,8 +78,8 @@ class OS_ItemStore
 		ItemBase ib = ItemBase.Cast(item);
 		if (ib)
 		{
-			if (saved.Liquid > 0)
-				ib.SetLiquidType(saved.Liquid);
+			if (saved.LiquidType > 0)
+				ib.SetLiquidType(saved.LiquidType);
 			if (saved.Quantity >= 0 && ib.HasQuantity())
 				ib.SetQuantity(saved.Quantity);
 		}

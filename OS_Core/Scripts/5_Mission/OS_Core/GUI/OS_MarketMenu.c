@@ -61,7 +61,7 @@ class OS_MarketMenu : OS_MenuBase
 		return name;
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_OfferList || !m_SellList)
 			return;

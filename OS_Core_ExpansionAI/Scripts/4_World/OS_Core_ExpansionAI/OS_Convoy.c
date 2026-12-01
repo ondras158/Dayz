@@ -78,7 +78,7 @@ class OS_Convoy
 	float VehicleHealth;
 
 	// řidič
-	bool Physics;              // true = řídí voják
+	bool UsePhysics;              // true = řídí voják
 	vector LastPos;
 	float StuckTime;
 	float ReverseUntil;
@@ -346,7 +346,7 @@ class OS_ConvoyDirector
 		convoy.Stopped = true;
 		convoy.StoppedAt = g_Game.GetTickTime();
 		dBodyDynamic(convoy.Vehicle, true);
-		convoy.Physics = true;   // OnInput drží brzdy
+		convoy.UsePhysics = true;   // OnInput drží brzdy
 
 		array<eAIBase> crew = Crew(convoy);
 		foreach (eAIBase ai : crew)
@@ -395,7 +395,7 @@ class OS_ConvoyDirector
 		OS_ConvoyConfig cfg = s_Instance.m_Cfg;
 
 		// stojí / skriptová jízda / bez řidiče: brzdy
-		if (convoy.Stopped || !convoy.Physics || !HasDriver(convoy))
+		if (convoy.Stopped || !convoy.UsePhysics || !HasDriver(convoy))
 		{
 			car.SetThrottle(0);
 			car.SetBrake(1);
@@ -561,7 +561,7 @@ class OS_ConvoyDirector
 				continue;
 			}
 
-			if (convoy.Physics)
+			if (convoy.UsePhysics)
 			{
 				// řídí voják - jen sledovat polohu na trase
 				convoy.S = Math.Max(convoy.S, convoy.Project(convoy.Vehicle.GetPosition()));
@@ -618,22 +618,22 @@ class OS_ConvoyDirector
 
 			// přepínání: voják řídí, když je hráč blízko
 			bool wantPhysics = m_Cfg.RealDriving && nearest < m_Cfg.PhysicsDistance && HasDriver(convoy);
-			if (wantPhysics && !convoy.Physics)
+			if (wantPhysics && !convoy.UsePhysics)
 			{
-				convoy.Physics = true;
+				convoy.UsePhysics = true;
 				convoy.StuckTime = 0;
 				convoy.LastPos = pos;
 				dBodyDynamic(convoy.Vehicle, true);
 			}
-			else if (!wantPhysics && convoy.Physics && (nearest > m_Cfg.PhysicsDistance + 100 || !HasDriver(convoy)))
+			else if (!wantPhysics && convoy.UsePhysics && (nearest > m_Cfg.PhysicsDistance + 100 || !HasDriver(convoy)))
 			{
-				convoy.Physics = false;
+				convoy.UsePhysics = false;
 				dBodyDynamic(convoy.Vehicle, false);
 				convoy.S = convoy.Project(pos);
 			}
 
 			// zaseknutí / převrácení při skutečné jízdě
-			if (convoy.Physics)
+			if (convoy.UsePhysics)
 			{
 				float moved = vector.Distance(pos, convoy.LastPos);
 				convoy.LastPos = pos;
@@ -667,7 +667,7 @@ class OS_ConvoyDirector
 			convoy.VehicleHealth = health;
 			if (!hit && convoy.Patrol && convoy.Patrol.m_Group && Crew(convoy).Count() < convoy.Patrol.m_Group.Count())
 				hit = true;
-			if (!hit && convoy.Physics && !HasDriver(convoy))
+			if (!hit && convoy.UsePhysics && !HasDriver(convoy))
 				hit = true;
 			if (hit)
 			{

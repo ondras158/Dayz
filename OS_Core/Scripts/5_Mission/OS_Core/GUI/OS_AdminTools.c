@@ -252,11 +252,11 @@ modded class MapHandler
 		if (!OS_ClientAdmin.IsAdmin)
 			return handled;
 
-		MapWidget map = MapWidget.Cast(w);
-		if (!map)
+		MapWidget mapWidget = MapWidget.Cast(w);
+		if (!mapWidget)
 			return handled;
 
-		vector pos = map.ScreenToMap(Vector(x, y, 0));
+		vector pos = mapWidget.ScreenToMap(Vector(x, y, 0));
 		int px = Math.Round(pos[0]);
 		int pz = Math.Round(pos[2]);
 		OS_ClientAdmin.SendAction(OS_AdminAction.TELEPORT_MAP, OS_ClientAdmin.SelectedId, px.ToString() + " " + pz.ToString());

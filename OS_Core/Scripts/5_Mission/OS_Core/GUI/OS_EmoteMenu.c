@@ -15,14 +15,14 @@ class OS_ClientAnim
 			return;
 		if (g_Game.GetUIManager().GetMenu())
 		{
-			Queue(emoteId);
+			QueueEmote(emoteId);
 			return;
 		}
 		player.GetEmoteManager().CreateEmoteCBFromMenu(emoteId);
 	}
 
 	//! přehraje se po zavření menu (do 10 s)
-	static void Queue(int emoteId)
+	static void QueueEmote(int emoteId)
 	{
 		s_Pending = emoteId;
 		s_PendingUntil = g_Game.GetTickTime() + 10;
@@ -207,7 +207,7 @@ class OS_EmoteMenu : OS_MenuBase
 			sleepRpc.Send(null, OS_RPC_SLEEP, true, null);
 			return;
 		}
-		OS_ClientAnim.Queue(entry.Id);
+		OS_ClientAnim.QueueEmote(entry.Id);
 		if (entry.Announce != "")
 		{
 			ScriptRPC rpc = new ScriptRPC();

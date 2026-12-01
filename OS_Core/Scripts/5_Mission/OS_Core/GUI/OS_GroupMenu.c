@@ -135,7 +135,7 @@ class OS_GroupMenu : OS_MenuBase
 		}
 	}
 
-	protected void Refresh()
+	override void Refresh()
 	{
 		if (!m_Data)
 			return;
@@ -289,7 +289,7 @@ class OS_GroupMenu : OS_MenuBase
 		if (w == m_BtnAccept)
 		{
 			SendAction(OS_GroupAction.ACCEPT, "");
-			OS_ClientAnim.Queue(EmoteConstants.ID_EMOTE_GREETING);
+			OS_ClientAnim.QueueEmote(EmoteConstants.ID_EMOTE_GREETING);
 			return true;
 		}
 		if (w == m_BtnDecline)
