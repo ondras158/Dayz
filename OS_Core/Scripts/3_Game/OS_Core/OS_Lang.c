@@ -102,7 +102,8 @@ class OS_Lang
 			lang = "cs";
 
 		// soubory vestavěných jazyků pro úpravy
-		foreach (string builtIn : OS_LangData.Languages())
+		array<string> builtInLangs = OS_LangData.Languages();
+		foreach (string builtIn : builtInLangs)
 		{
 			WriteDefaultFile(builtIn);
 		}

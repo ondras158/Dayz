@@ -148,7 +148,8 @@ class OS_BBKinds
 
 	static string KindOf(string className)
 	{
-		foreach (string kind : All())
+		array<string> allKinds = All();
+		foreach (string kind : allKinds)
 		{
 			if (ClassOf(kind) == className)
 				return kind;
