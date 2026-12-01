@@ -126,8 +126,11 @@ class OS_Lang
 			return;
 		}
 
-		foreach (string key, string value : file.Texts)
+		map<string, string> fileTexts = file.Texts;
+		for (int t = 0; t < fileTexts.Count(); t++)
 		{
+			string key = fileTexts.GetKey(t);
+			string value = fileTexts.GetElement(t);
 			if (value == "")
 				continue;
 			string builtInValue;

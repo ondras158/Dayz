@@ -321,9 +321,10 @@ class OS_ServerSkills
 		string id = OS_Util.SteamId(player);
 		OS_PlayerSkills data = Get(id);
 		int spent = 0;
-		foreach (string skill, int rank : data.Ranks)
+		map<string, int> ranks = data.Ranks;
+		for (int r = 0; r < ranks.Count(); r++)
 		{
-			spent += rank;
+			spent += ranks.GetElement(r);
 		}
 		if (spent == 0)
 			return;

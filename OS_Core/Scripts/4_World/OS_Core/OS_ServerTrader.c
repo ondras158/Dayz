@@ -97,9 +97,10 @@ class OS_ServerTrader
 			return item;
 
 		item = null;
-		foreach (string pricedKey, OS_TraderItem priced : m_ByClass)
+		for (int p = 0; p < m_ByClass.Count(); p++)
 		{
-			if (priced.Sell >= 0 && g_Game.IsKindOf(className, priced.ClassName))
+			OS_TraderItem priced = m_ByClass.GetElement(p);
+			if (priced && priced.Sell >= 0 && g_Game.IsKindOf(className, priced.ClassName))
 			{
 				item = priced;
 				break;
