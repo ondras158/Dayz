@@ -3,10 +3,15 @@
 // - admin může zámek odemknout nebo smazat kód (admin nástroje),
 // - ostatní dál zadávají kód jako ve vanille.
 
+//! seznam zámků na serveru (mimo modded třídu - statické pole vlastního typu v ní DayZ 1.30 shazovalo)
+class OS_CodeLocks
+{
+	static ref array<DigitalCodeLock> All = new array<DigitalCodeLock>;
+}
+
 modded class DigitalCodeLock
 {
 	protected static const int OS_STORE_MAGIC = 784512779;
-	static ref array<DigitalCodeLock> s_OS_All = new array<DigitalCodeLock>;   // jen server
 
 	protected string m_OS_OwnerId;    // jen server
 	protected int m_OS_OwnerHash;     // synchronizováno (hash Steam ID)
@@ -18,13 +23,13 @@ modded class DigitalCodeLock
 		RegisterNetSyncVariableInt("m_OS_OwnerHash");
 		RegisterNetSyncVariableInt("m_OS_GroupId");
 		if (g_Game.IsServer())
-			s_OS_All.Insert(this);
+			OS_CodeLocks.All.Insert(this);
 	}
 
 	void ~DigitalCodeLock()
 	{
-		if (s_OS_All)
-			s_OS_All.RemoveItem(this);
+		if (OS_CodeLocks.All)
+			OS_CodeLocks.All.RemoveItem(this);
 	}
 
 	string OS_GetOwnerId()
@@ -110,7 +115,7 @@ modded class DigitalCodeLock
 	{
 		DigitalCodeLock best;
 		float bestDist = radius;
-		foreach (DigitalCodeLock codeLock : s_OS_All)
+		foreach (DigitalCodeLock codeLock : OS_CodeLocks.All)
 		{
 			if (!codeLock)
 				continue;
@@ -127,7 +132,7 @@ modded class DigitalCodeLock
 	//! obnovit skupiny majitelů u všech zámků (server, občas)
 	static void OS_RefreshAllGroups()
 	{
-		foreach (DigitalCodeLock codeLock : s_OS_All)
+		foreach (DigitalCodeLock codeLock : OS_CodeLocks.All)
 		{
 			if (codeLock)
 				codeLock.OS_RefreshGroup();
