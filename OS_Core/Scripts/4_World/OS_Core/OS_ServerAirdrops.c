@@ -143,8 +143,9 @@ class OS_ServerAirdrops
 		plane.Yaw = Math.RandomFloat(0, 360);
 		float dist = Math.Max(300, m_Cfg.PlaneDistance);
 		vector dir = YawDir(plane.Yaw);
-		plane.Start = ground - dir * dist;
-		plane.Start[1] = ground[1] + m_Cfg.DropHeight + 4;
+		vector start = ground - dir * dist;
+		start[1] = ground[1] + m_Cfg.DropHeight + 4;
+		plane.Start = start;
 		plane.StartTime = g_Game.GetTickTime();
 		plane.DropTime = plane.StartTime + dist / m_Cfg.PlaneSpeed;
 		m_Planes.Insert(plane);
