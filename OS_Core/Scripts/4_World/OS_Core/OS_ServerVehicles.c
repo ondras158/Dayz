@@ -689,7 +689,8 @@ class OS_ServerVehicles
 		// nastavení místa spawnu: admin u míst z konfigu, hráč u své garáže
 		bool isAdmin = m_Admin && m_Admin.IsAdmin(player.GetIdentity());
 		rpc.Write(loc.Personal);
-		rpc.Write(isAdmin && !loc.Personal && (loc.Dealer || loc.Garage));
+		bool canEditSpawn = isAdmin && !loc.Personal && (loc.Dealer || loc.Garage);
+		rpc.Write(canEditSpawn);
 		rpc.Write(loc.X);
 		rpc.Write(loc.Z);
 		rpc.Write(loc.SpawnX);

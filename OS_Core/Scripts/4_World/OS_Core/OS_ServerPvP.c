@@ -280,7 +280,8 @@ class OS_ServerPvP
 
 		ScriptRPC rpc = new ScriptRPC();
 		rpc.Write(m_Cfg.MapWithoutItem);
-		rpc.Write(m_Cfg.Enabled && m_Cfg.PvPOnlyInZones);
+		bool pvpOnlyZones = m_Cfg.Enabled && m_Cfg.PvPOnlyInZones;
+		rpc.Write(pvpOnlyZones);
 		rpc.Write(OS_PvPConfig.ToARGB(m_Cfg.PvPColor, 220));
 		rpc.Write(OS_PvPConfig.ToARGB(m_Cfg.SafeColor, 220));
 		rpc.Write(pvpNames);

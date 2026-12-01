@@ -126,7 +126,8 @@ class OS_ServerHud
 		rpc.Write(m_Cfg.ShowGroup);
 		rpc.Write(m_Cfg.ShowInfo);
 		rpc.Write(m_Cfg.ShowCoordinates);
-		rpc.Write(m_Cfg.Position == "left");
+		bool hudLeft = m_Cfg.Position == "left";
+		rpc.Write(hudLeft);
 		rpc.Write(health);
 		rpc.Write(blood);
 		rpc.Write(food);

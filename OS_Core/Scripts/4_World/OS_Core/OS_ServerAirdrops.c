@@ -167,12 +167,15 @@ class OS_ServerAirdrops
 		rpc.Write(m_Cfg.PlaneClasses);
 		rpc.Write(m_Cfg.PlaneSoundSet);
 		rpc.Write(plane.Start);
-		rpc.Write(plane.Yaw + m_Cfg.PlaneYawOffset);
+		float modelYaw = plane.Yaw + m_Cfg.PlaneYawOffset;
+		float elapsed = g_Game.GetTickTime() - plane.StartTime;
+		float total = dist * 2 / m_Cfg.PlaneSpeed;
+		rpc.Write(modelYaw);
 		rpc.Write(plane.Yaw);
 		rpc.Write(m_Cfg.PlaneSpeed);
 		rpc.Write(m_Cfg.PlaneMinAboveGround);
-		rpc.Write(g_Game.GetTickTime() - plane.StartTime);    // už uletěný čas (hráč, který se připojil později)
-		rpc.Write(dist * 2 / m_Cfg.PlaneSpeed);                // celková doba letu
+		rpc.Write(elapsed);    // už uletěný čas (hráč, který se připojil později)
+		rpc.Write(total);      // celková doba letu
 		rpc.Send(null, OS_RPC_AIRDROP_PLANE, true, identity);
 	}
 
