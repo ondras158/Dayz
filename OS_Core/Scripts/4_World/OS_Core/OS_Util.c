@@ -64,7 +64,7 @@ class OS_Util
 			NotificationSystem.SendNotificationToPlayerExtended(player, seconds, title, text, "");
 	}
 
-	static void Chat(PlayerBase player, string text)
+	static void ChatTo(PlayerBase player, string text)
 	{
 		if (player)
 			g_Game.ChatMP(player, text, "colorStatusChannel");

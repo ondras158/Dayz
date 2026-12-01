@@ -60,9 +60,9 @@ class OS_Earplugs
 				UAInput quieter = GetUApi().GetInputByName("UAOSEarplugsQuieter");
 				UAInput louder = GetUApi().GetInputByName("UAOSEarplugsLouder");
 				if (quieter && quieter.LocalPress())
-					Step(-1);
+					StepLevel(-1);
 				if (louder && louder.LocalPress())
-					Step(1);
+					StepLevel(1);
 			}
 		}
 
@@ -91,7 +91,7 @@ class OS_Earplugs
 	}
 
 	//! 100 90 80 ... 20 10 5 a zpět
-	protected void Step(int dir)
+	protected void StepLevel(int dir)
 	{
 		int level = m_Data.Level;
 		if (dir < 0)

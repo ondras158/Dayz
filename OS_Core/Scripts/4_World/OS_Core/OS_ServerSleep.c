@@ -181,7 +181,7 @@ class OS_ServerSleep
 		{
 			PlayerBase other = PlayerBase.Cast(man);
 			if (other && vector.Distance(other.GetPosition(), player.GetPosition()) <= m_Cfg.EmoteAnnounceRadius)
-				OS_Util.Chat(other, text);
+				OS_Util.ChatTo(other, text);
 		}
 	}
 

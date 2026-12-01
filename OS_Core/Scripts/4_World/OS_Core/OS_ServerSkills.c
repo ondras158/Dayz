@@ -68,7 +68,7 @@ class OS_ServerSkills
 		m_StaminaSet.Remove(steamId);
 	}
 
-	float Effect(PlayerBase player, string skillId)
+	float SkillEffect(PlayerBase player, string skillId)
 	{
 		OS_SkillDef def = m_Cfg.Find(skillId);
 		if (!def || !player)
@@ -143,7 +143,7 @@ class OS_ServerSkills
 	{
 		if (!m_Cfg.Enabled || !damageResult)
 			return;
-		float reduction = Math.Min(Effect(player, "toughness"), 0.9);
+		float reduction = Math.Min(SkillEffect(player, "toughness"), 0.9);
 		if (reduction <= 0)
 			return;
 		float health = damageResult.GetDamage("", "Health");
@@ -179,15 +179,15 @@ class OS_ServerSkills
 			if (minute)
 				AddXp(player, m_Cfg.XpPerSurvivalMinute);
 
-			float regen = Effect(player, "regen");
+			float regen = SkillEffect(player, "regen");
 			if (regen > 0)
 				player.AddHealth("", "", regen * delta);
 
-			float blood = Effect(player, "blood");
+			float blood = SkillEffect(player, "blood");
 			if (blood > 0)
 				player.AddHealth("", "Blood", blood * delta);
 
-			float warmth = Effect(player, "warmth");
+			float warmth = SkillEffect(player, "warmth");
 			if (warmth > 0 && player.GetStatHeatBuffer())
 			{
 				float heatMax = player.GetStatHeatBuffer().GetMax();
@@ -208,7 +208,7 @@ class OS_ServerSkills
 			return;
 		float energy = player.GetStatEnergy().Get();
 		float water = player.GetStatWater().Get();
-		float reduction = Math.Min(Effect(player, "metabolism"), 0.9);
+		float reduction = Math.Min(SkillEffect(player, "metabolism"), 0.9);
 
 		float lastEnergy;
 		if (reduction > 0 && m_LastEnergy.Find(id, lastEnergy) && energy < lastEnergy)
@@ -232,7 +232,7 @@ class OS_ServerSkills
 		StaminaHandler stamina = player.GetStaminaHandler();
 		if (!stamina)
 			return;
-		float wanted = 1 - Math.Min(Effect(player, "stamina"), 0.9);
+		float wanted = 1 - Math.Min(SkillEffect(player, "stamina"), 0.9);
 		float current = stamina.GetDepletionMultiplier();
 		float lastSet = 1;
 		m_StaminaSet.Find(id, lastSet);

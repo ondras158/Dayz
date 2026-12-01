@@ -96,7 +96,7 @@ class OS_Hud
 		return pct.ToString() + " %";
 	}
 
-	protected string Direction(float yaw)
+	protected string CompassText(float yaw)
 	{
 		// 0 = sever, po směru hodinových ručiček
 		float angle = yaw;
@@ -444,7 +444,7 @@ class OS_Hud
 		if (minute < 10)
 			minuteText = "0" + minuteText;
 
-		string line1 = Direction(ori[0]) + "   " + hour.ToString() + ":" + minuteText;
+		string line1 = CompassText(ori[0]) + "   " + hour.ToString() + ":" + minuteText;
 		if (OS_ClientHud.ShowCoordinates)
 		{
 			int px = Math.Round(pos[0]);

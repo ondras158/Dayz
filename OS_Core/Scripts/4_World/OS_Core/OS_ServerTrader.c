@@ -203,9 +203,11 @@ class OS_ServerTrader
 
 	protected bool IsTraderRpc(int rpcType)
 	{
-		return rpcType == OS_RPC_TRADER_OPEN || rpcType == OS_RPC_TRADER_BUY || rpcType == OS_RPC_TRADER_SELL
-			|| rpcType == OS_RPC_TRADER_CATEGORY || rpcType == OS_RPC_TRADER_SEARCH
-			|| rpcType == OS_RPC_TRADER_ADMIN_EDIT || rpcType == OS_RPC_TRADER_ADMIN_BULK;
+		if (rpcType == OS_RPC_TRADER_OPEN || rpcType == OS_RPC_TRADER_BUY || rpcType == OS_RPC_TRADER_SELL)
+			return true;
+		if (rpcType == OS_RPC_TRADER_CATEGORY || rpcType == OS_RPC_TRADER_SEARCH)
+			return true;
+		return rpcType == OS_RPC_TRADER_ADMIN_EDIT || rpcType == OS_RPC_TRADER_ADMIN_BULK;
 	}
 
 	bool OnRPC(PlayerIdentity sender, int rpcType, ParamsReadContext ctx)
