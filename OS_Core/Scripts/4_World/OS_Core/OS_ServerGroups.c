@@ -745,7 +745,8 @@ class OS_ServerGroups
 		OS_GroupInvite invite = ValidInvite(id);
 		if (invite)
 		{
-			inviteGroup = GetGroupById(invite.GroupId).Name;
+			OS_Group invGroup = GetGroupById(invite.GroupId);
+			inviteGroup = invGroup.Name;
 			inviteFrom = invite.InviterName;
 		}
 

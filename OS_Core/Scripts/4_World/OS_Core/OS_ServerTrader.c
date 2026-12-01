@@ -634,7 +634,8 @@ class OS_ServerTrader
 			{
 				classes.Insert(type);
 				counts.Insert(1);
-				prices.Insert(ApplyMultiplier(FindPriced(type).Sell, SellMult(trader)));
+				OS_TraderItem pricedItem = FindPriced(type);
+				prices.Insert(ApplyMultiplier(pricedItem.Sell, SellMult(trader)));
 			}
 			else
 			{

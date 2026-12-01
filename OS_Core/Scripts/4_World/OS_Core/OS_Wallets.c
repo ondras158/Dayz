@@ -86,7 +86,8 @@ class OS_Wallets
 	{
 		if (steamId == "")
 			return 0;
-		return GetData(steamId).Balance;
+		OS_WalletData data = GetData(steamId);
+		return data.Balance;
 	}
 
 	void Add(string steamId, int amount)

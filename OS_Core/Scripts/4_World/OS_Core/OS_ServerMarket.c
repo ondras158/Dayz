@@ -413,7 +413,9 @@ class OS_ServerMarket
 		array<string> garage = new array<string>;
 		if (m_Cfg.AllowVehicles && OS_Server.Get() && OS_Server.Get().m_Vehicles)
 		{
-			foreach (OS_StoredVehicle stored : OS_Server.Get().m_Vehicles.PersonalStored(id))
+			array<ref OS_StoredVehicle> myCars = new array<ref OS_StoredVehicle>;
+			OS_Server.Get().m_Vehicles.PersonalStored(id, myCars);
+			foreach (OS_StoredVehicle stored : myCars)
 			{
 				if (stored)
 					garage.Insert(stored.ClassName);

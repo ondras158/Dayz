@@ -937,9 +937,13 @@ class OS_ServerVehicles
 	// ------------------------------------------------------------ bazar hráčů
 
 	//! auta v osobní garáži hráče (ne skupinové)
-	array<ref OS_StoredVehicle> PersonalStored(string steamId)
+	void PersonalStored(string steamId, array<ref OS_StoredVehicle> result)
 	{
-		return LoadGarage(steamId).Vehicles;
+		OS_GarageData garage = LoadGarage(steamId);
+		foreach (OS_StoredVehicle stored : garage.Vehicles)
+		{
+			result.Insert(stored);
+		}
 	}
 
 	//! vyjme auto z osobní garáže (pro bazar)
