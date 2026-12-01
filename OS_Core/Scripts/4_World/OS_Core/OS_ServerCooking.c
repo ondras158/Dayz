@@ -11,7 +11,26 @@ class OS_ServerCooking
 	{
 		OS_CookingConfig defaults = new OS_CookingConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_CookingConfig>.Load(CFG_FILE, defaults, new OS_CookingConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_CookingConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_CookingConfig cfgFresh = new OS_CookingConfig();
+			if (JsonFileLoader<OS_CookingConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Recipes)
 			m_Cfg.Recipes = new array<ref OS_CookRecipe>;
 	}

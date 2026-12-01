@@ -8,7 +8,26 @@ class OS_ServerLoadouts
 	{
 		OS_LoadoutConfig defaults = new OS_LoadoutConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_LoadoutConfig>.Load("Loadouts.json", defaults, new OS_LoadoutConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Loadouts.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_LoadoutConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_LoadoutConfig cfgFresh = new OS_LoadoutConfig();
+			if (JsonFileLoader<OS_LoadoutConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 	}
 
 	void Equip(PlayerBase player)

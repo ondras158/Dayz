@@ -20,7 +20,26 @@ class OS_ServerVehicles
 
 		OS_VehicleConfig defaults = new OS_VehicleConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_VehicleConfig>.Load("Vehicles.json", defaults, new OS_VehicleConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Vehicles.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_VehicleConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_VehicleConfig cfgFresh = new OS_VehicleConfig();
+			if (JsonFileLoader<OS_VehicleConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 
 		MakeDirectory(OS_DIR + "Garages");
 		LoadPersonal();

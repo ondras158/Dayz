@@ -82,7 +82,26 @@ class OS_ExpansionAI
 		{
 			OS_ExpansionAIConfig defaults = new OS_ExpansionAIConfig();
 			defaults.FillDefaults();
-			s_Cfg = OS_ConfigFile<OS_ExpansionAIConfig>.Load("ExpansionAI.json", defaults, new OS_ExpansionAIConfig());
+			s_Cfg = defaults;
+			string cfgPath = OS_ConfigFile.Prepare("ExpansionAI.json");
+			string cfgErr;
+			if (!FileExist(cfgPath))
+			{
+				OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_ExpansionAIConfig>.SaveFile(cfgPath, s_Cfg, cfgErr), cfgErr);
+			}
+			else
+			{
+				OS_ExpansionAIConfig cfgFresh = new OS_ExpansionAIConfig();
+				if (JsonFileLoader<OS_ExpansionAIConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+				{
+					s_Cfg = cfgFresh;
+					OS_ConfigFile.Loaded(cfgPath);
+				}
+				else
+				{
+					OS_ConfigFile.Failed(cfgPath, cfgErr);
+				}
+			}
 			if (!s_Cfg.Patrols)
 				s_Cfg.Patrols = new array<ref OS_AIPatrol>;
 		}

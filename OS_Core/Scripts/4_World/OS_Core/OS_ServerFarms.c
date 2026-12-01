@@ -20,7 +20,26 @@ class OS_ServerFarms
 
 		OS_FarmConfig defaults = new OS_FarmConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_FarmConfig>.Load("Farms.json", defaults, new OS_FarmConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Farms.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_FarmConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_FarmConfig cfgFresh = new OS_FarmConfig();
+			if (JsonFileLoader<OS_FarmConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 
 		m_Data = new OS_FarmsData();
 		string path = OS_DIR + DATA_FILE;

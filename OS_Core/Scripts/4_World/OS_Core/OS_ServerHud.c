@@ -7,7 +7,26 @@ class OS_ServerHud
 
 	void OS_ServerHud()
 	{
-		m_Cfg = OS_ConfigFile<OS_HudConfig>.Load("Hud.json", new OS_HudConfig(), new OS_HudConfig());
+		m_Cfg = new OS_HudConfig();
+		string cfgPath = OS_ConfigFile.Prepare("Hud.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_HudConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_HudConfig cfgFresh = new OS_HudConfig();
+			if (JsonFileLoader<OS_HudConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 	}
 
 	void OnTick(array<Man> players, float delta)

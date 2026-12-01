@@ -20,7 +20,26 @@ class OS_ServerSleep
 
 	void OS_ServerSleep()
 	{
-		m_Cfg = OS_ConfigFile<OS_SleepConfig>.Load(CFG_FILE, new OS_SleepConfig(), new OS_SleepConfig());
+		m_Cfg = new OS_SleepConfig();
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_SleepConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_SleepConfig cfgFresh = new OS_SleepConfig();
+			if (JsonFileLoader<OS_SleepConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		LoadData();
 	}
 

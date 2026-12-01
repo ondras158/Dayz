@@ -25,7 +25,26 @@ class OS_ServerGroups
 		m_Payments = payments;
 		m_Wallets = wallets;
 		m_Currency = currency;
-		m_Cfg = OS_ConfigFile<OS_GroupConfig>.Load("Groups.json", new OS_GroupConfig(), new OS_GroupConfig());
+		m_Cfg = new OS_GroupConfig();
+		string cfgPath = OS_ConfigFile.Prepare("Groups.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_GroupConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_GroupConfig cfgFresh = new OS_GroupConfig();
+			if (JsonFileLoader<OS_GroupConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		LoadData();
 	}
 

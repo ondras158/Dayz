@@ -12,7 +12,26 @@ class OS_ServerPvP
 		m_SafeZones = safeZones;
 		OS_PvPConfig defaults = new OS_PvPConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_PvPConfig>.Load(CFG_FILE, defaults, new OS_PvPConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_PvPConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_PvPConfig cfgFresh = new OS_PvPConfig();
+			if (JsonFileLoader<OS_PvPConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Zones)
 			m_Cfg.Zones = new array<ref OS_PvPZone>;
 	}

@@ -32,7 +32,27 @@ class OS_ServerTrader
 	{
 		OS_TraderConfig defaults = new OS_TraderConfig();
 		defaults.FillDefaults();
-		return OS_ConfigFile<OS_TraderConfig>.Load("Trader.json", defaults, new OS_TraderConfig());
+		OS_TraderConfig cfgResult = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Trader.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_TraderConfig>.SaveFile(cfgPath, cfgResult, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_TraderConfig cfgFresh = new OS_TraderConfig();
+			if (JsonFileLoader<OS_TraderConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				cfgResult = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
+		return cfgResult;
 	}
 
 	protected void Save()

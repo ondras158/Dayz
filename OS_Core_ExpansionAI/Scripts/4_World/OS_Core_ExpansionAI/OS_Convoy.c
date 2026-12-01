@@ -184,7 +184,26 @@ class OS_ConvoyDirector
 		s_Instance = this;
 		OS_ConvoyConfig defaults = new OS_ConvoyConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_ConvoyConfig>.Load("Convoys.json", defaults, new OS_ConvoyConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Convoys.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_ConvoyConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_ConvoyConfig cfgFresh = new OS_ConvoyConfig();
+			if (JsonFileLoader<OS_ConvoyConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Routes)
 			m_Cfg.Routes = new array<ref OS_ConvoyRoute>;
 		Schedule();

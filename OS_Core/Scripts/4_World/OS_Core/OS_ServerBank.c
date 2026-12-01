@@ -28,7 +28,27 @@ class OS_ServerBank
 	{
 		OS_BankConfig defaults = new OS_BankConfig();
 		defaults.FillDefaults();
-		return OS_ConfigFile<OS_BankConfig>.Load("Bank.json", defaults, new OS_BankConfig());
+		OS_BankConfig cfgResult = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Bank.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_BankConfig>.SaveFile(cfgPath, cfgResult, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_BankConfig cfgFresh = new OS_BankConfig();
+			if (JsonFileLoader<OS_BankConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				cfgResult = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
+		return cfgResult;
 	}
 
 	bool IsNearAtm(PlayerBase player)

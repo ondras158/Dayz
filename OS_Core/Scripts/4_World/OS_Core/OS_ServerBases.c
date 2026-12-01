@@ -24,7 +24,26 @@ class OS_ServerBases
 
 		OS_BaseConfig defaults = new OS_BaseConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_BaseConfig>.Load(CFG_FILE, defaults, new OS_BaseConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_BaseConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_BaseConfig cfgFresh = new OS_BaseConfig();
+			if (JsonFileLoader<OS_BaseConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Levels || m_Cfg.Levels.Count() == 0)
 		{
 			m_Cfg.Levels = new array<ref OS_BaseLevel>;

@@ -21,7 +21,26 @@ class OS_ServerSkills
 		m_Currency = currency;
 		OS_SkillsConfig defaults = new OS_SkillsConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_SkillsConfig>.Load(CFG_FILE, defaults, new OS_SkillsConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_SkillsConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_SkillsConfig cfgFresh = new OS_SkillsConfig();
+			if (JsonFileLoader<OS_SkillsConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Skills)
 			m_Cfg.Skills = new array<ref OS_SkillDef>;
 		MakeDirectory(OS_DIR + DATA_DIR);

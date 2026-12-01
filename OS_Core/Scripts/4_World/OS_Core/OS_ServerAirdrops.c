@@ -35,7 +35,26 @@ class OS_ServerAirdrops
 	{
 		OS_AirdropConfig defaults = new OS_AirdropConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_AirdropConfig>.Load(CFG_FILE, defaults, new OS_AirdropConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_AirdropConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_AirdropConfig cfgFresh = new OS_AirdropConfig();
+			if (JsonFileLoader<OS_AirdropConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Locations)
 			m_Cfg.Locations = new array<ref OS_AirdropLocation>;
 		if (!m_Cfg.LootTables)

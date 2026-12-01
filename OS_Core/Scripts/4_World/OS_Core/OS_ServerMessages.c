@@ -10,7 +10,26 @@ class OS_ServerMessages
 	{
 		OS_MessagesConfig defaults = new OS_MessagesConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_MessagesConfig>.Load("Messages.json", defaults, new OS_MessagesConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("Messages.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_MessagesConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_MessagesConfig cfgFresh = new OS_MessagesConfig();
+			if (JsonFileLoader<OS_MessagesConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 	}
 
 	void OnConnect(PlayerBase player)

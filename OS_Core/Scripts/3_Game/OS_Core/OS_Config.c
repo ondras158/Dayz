@@ -1,34 +1,33 @@
 // Datové třídy konfigurace. Server je načítá z $profile:OS_Core/*.json
 // Pokud soubor neexistuje, vytvoří se s výchozími hodnotami.
 
-class OS_ConfigFile<Class T>
+//! Pomocník pro načítání configů (bez vlastní šablony - DayZ 1.30 na ní padal).
+//! Postup u každého configu: path = Prepare(soubor); když neexistuje -> uložit výchozí,
+//! jinak načíst do nového objektu přes JsonFileLoader<Typ>.
+class OS_ConfigFile
 {
-	//! defaults = objekt s výchozími hodnotami (uloží se, pokud soubor chybí)
-	//! fresh    = prázdný objekt, do kterého se načte existující soubor
-	static T Load(string fileName, T defaults, T fresh)
+	static string Prepare(string fileName)
 	{
-		string path = OS_DIR + fileName;
-		string err;
-
 		MakeDirectory(OS_DIR);
+		return OS_DIR + fileName;
+	}
 
-		if (!FileExist(path))
-		{
-			if (JsonFileLoader<T>.SaveFile(path, defaults, err))
-				Print(OS_TAG + "Vytvořen výchozí konfig: " + path);
-			else
-				Print(OS_TAG + "CHYBA při ukládání " + path + ": " + err);
-			return defaults;
-		}
+	static void Created(string path, bool ok, string err)
+	{
+		if (ok)
+			Print(OS_TAG + "Vytvořen výchozí konfig: " + path);
+		else
+			Print(OS_TAG + "CHYBA při ukládání " + path + ": " + err);
+	}
 
-		if (!JsonFileLoader<T>.LoadFile(path, fresh, err) || !fresh)
-		{
-			Print(OS_TAG + "CHYBA v " + path + " - používám výchozí hodnoty. " + err);
-			return defaults;
-		}
-
+	static void Loaded(string path)
+	{
 		Print(OS_TAG + "Načteno: " + path);
-		return fresh;
+	}
+
+	static void Failed(string path, string err)
+	{
+		Print(OS_TAG + "CHYBA v " + path + " - používám výchozí hodnoty. " + err);
 	}
 }
 

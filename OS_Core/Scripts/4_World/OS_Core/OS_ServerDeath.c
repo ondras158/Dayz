@@ -13,7 +13,26 @@ class OS_ServerDeath
 
 	void OS_ServerDeath()
 	{
-		m_Cfg = OS_ConfigFile<OS_DeathConfig>.Load(CFG_FILE, new OS_DeathConfig(), new OS_DeathConfig());
+		m_Cfg = new OS_DeathConfig();
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_DeathConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_DeathConfig cfgFresh = new OS_DeathConfig();
+			if (JsonFileLoader<OS_DeathConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		MakeDirectory(OS_DIR + DIR);
 		m_Types = new OS_CharacterTypes();
 		string err;

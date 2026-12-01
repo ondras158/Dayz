@@ -9,7 +9,26 @@ class OS_ServerSafeZones
 	{
 		OS_SafeZoneConfig defaults = new OS_SafeZoneConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_SafeZoneConfig>.Load("SafeZones.json", defaults, new OS_SafeZoneConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("SafeZones.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_SafeZoneConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_SafeZoneConfig cfgFresh = new OS_SafeZoneConfig();
+			if (JsonFileLoader<OS_SafeZoneConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 	}
 
 	OS_SafeZone FindZone(vector pos)

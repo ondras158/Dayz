@@ -17,7 +17,26 @@ class OS_ServerMarket
 		m_Payments = payments;
 		m_Wallets = wallets;
 		m_Currency = currency;
-		m_Cfg = OS_ConfigFile<OS_MarketConfig>.Load(CFG_FILE, new OS_MarketConfig(), new OS_MarketConfig());
+		m_Cfg = new OS_MarketConfig();
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_MarketConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_MarketConfig cfgFresh = new OS_MarketConfig();
+			if (JsonFileLoader<OS_MarketConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Traders)
 			m_Cfg.Traders = new array<string>;
 		m_Data = new OS_MarketData();

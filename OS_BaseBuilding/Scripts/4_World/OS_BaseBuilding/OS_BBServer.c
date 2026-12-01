@@ -31,7 +31,26 @@ class OS_BBServer
 	{
 		OS_BBConfig defaults = new OS_BBConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_BBConfig>.Load(CFG_FILE, defaults, new OS_BBConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare(CFG_FILE);
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_BBConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_BBConfig cfgFresh = new OS_BBConfig();
+			if (JsonFileLoader<OS_BBConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.Tiers)
 			m_Cfg.Tiers = new array<ref OS_BBTier>;
 		DayZGame.Event_OnRPC.Insert(OnRPC);

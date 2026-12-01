@@ -10,7 +10,26 @@ class OS_ServerAdmin
 	{
 		m_Wallets = wallets;
 		m_Currency = currency;
-		m_Cfg = OS_ConfigFile<OS_AdminConfig>.Load("Admins.json", new OS_AdminConfig(), new OS_AdminConfig());
+		m_Cfg = new OS_AdminConfig();
+		string cfgPath = OS_ConfigFile.Prepare("Admins.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_AdminConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_AdminConfig cfgFresh = new OS_AdminConfig();
+			if (JsonFileLoader<OS_AdminConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		if (!m_Cfg.AdminSteamIds || m_Cfg.AdminSteamIds.Count() == 0)
 			Print(OS_TAG + "Zadny admin neni nastaven - dopln Steam64 ID do " + OS_DIR + "Admins.json");
 	}

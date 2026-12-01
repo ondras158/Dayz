@@ -75,7 +75,26 @@ class OS_Lang
 		MakeDirectory(OS_DIR);
 		MakeDirectory(OS_DIR + LANG_DIR);
 
-		OS_LanguageConfig cfg = OS_ConfigFile<OS_LanguageConfig>.Load("Language.json", new OS_LanguageConfig(), new OS_LanguageConfig());
+		OS_LanguageConfig cfg = new OS_LanguageConfig();
+		string cfgPath = OS_ConfigFile.Prepare("Language.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_LanguageConfig>.SaveFile(cfgPath, cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_LanguageConfig cfgFresh = new OS_LanguageConfig();
+			if (JsonFileLoader<OS_LanguageConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 		string lang = cfg.Language;
 		lang.TrimInPlace();
 		lang.ToLower();

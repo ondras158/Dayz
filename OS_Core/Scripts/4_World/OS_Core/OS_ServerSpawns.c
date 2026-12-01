@@ -22,7 +22,26 @@ class OS_ServerSpawns
 	{
 		OS_SpawnConfig defaults = new OS_SpawnConfig();
 		defaults.FillDefaults();
-		m_Cfg = OS_ConfigFile<OS_SpawnConfig>.Load("SpawnZones.json", defaults, new OS_SpawnConfig());
+		m_Cfg = defaults;
+		string cfgPath = OS_ConfigFile.Prepare("SpawnZones.json");
+		string cfgErr;
+		if (!FileExist(cfgPath))
+		{
+			OS_ConfigFile.Created(cfgPath, JsonFileLoader<OS_SpawnConfig>.SaveFile(cfgPath, m_Cfg, cfgErr), cfgErr);
+		}
+		else
+		{
+			OS_SpawnConfig cfgFresh = new OS_SpawnConfig();
+			if (JsonFileLoader<OS_SpawnConfig>.LoadFile(cfgPath, cfgFresh, cfgErr) && cfgFresh)
+			{
+				m_Cfg = cfgFresh;
+				OS_ConfigFile.Loaded(cfgPath);
+			}
+			else
+			{
+				OS_ConfigFile.Failed(cfgPath, cfgErr);
+			}
+		}
 	}
 
 	protected float Now()
