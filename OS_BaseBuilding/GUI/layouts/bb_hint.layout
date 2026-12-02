@@ -30,6 +30,8 @@ FrameWidgetClass OS_BBHint {
    ignorepointer 1
    text ""
    font "gui/fonts/metron"
+   "exact text" 1
+   "exact text size" 16
    "text halign" center
    "text valign" center
   }
@@ -43,6 +45,8 @@ FrameWidgetClass OS_BBHint {
    ignorepointer 1
    text ""
    font "gui/fonts/metron"
+   "exact text" 1
+   "exact text size" 16
    "text halign" center
    "text valign" center
   }

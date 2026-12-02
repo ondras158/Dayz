@@ -30,6 +30,8 @@ FrameWidgetClass OS_Sleep {
    vexactsize 1
    text ""
    font "gui/fonts/metron28"
+   "exact text" 1
+   "exact text size" 28
    "text halign" center
    "text valign" center
   }

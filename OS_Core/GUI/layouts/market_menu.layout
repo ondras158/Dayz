@@ -28,6 +28,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text "Bazar hracu"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text "Nabidky hracu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -63,6 +67,8 @@ FrameWidgetClass OS_MarketMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSearch {
      color 0.25 0.22 0.18 1
@@ -75,6 +81,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Hledat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     PanelWidgetClass OfferListBg {
      color 0 0 0 0.6
@@ -95,6 +103,8 @@ FrameWidgetClass OS_MarketMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBuy {
      color 0.25 0.22 0.18 1
@@ -107,6 +117,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Koupit vybrane"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnWithdraw {
      color 0.25 0.22 0.18 1
@@ -119,6 +131,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Stahnout moji nabidku"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass SellLabel {
      position 560 54
@@ -130,6 +144,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text "Prodat: tvoje veci a auta v garazi"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -152,6 +168,8 @@ FrameWidgetClass OS_MarketMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass PriceLabel {
      position 560 420
@@ -163,6 +181,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text "Cena"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" left
      "text valign" center
     }
@@ -185,6 +205,8 @@ FrameWidgetClass OS_MarketMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnList {
      color 0.25 0.22 0.18 1
@@ -197,6 +219,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Vystavit vybrane"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass FeeText {
      position 560 506
@@ -208,6 +232,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -222,6 +248,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Vyzvednout vracene veci"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -234,6 +262,8 @@ FrameWidgetClass OS_MarketMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 620
@@ -245,6 +275,8 @@ FrameWidgetClass OS_MarketMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

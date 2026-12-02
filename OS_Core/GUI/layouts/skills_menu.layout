@@ -28,6 +28,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text "Dovednosti"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -76,6 +82,8 @@ FrameWidgetClass OS_SkillsMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Detail1 {
      position 20 368
@@ -87,6 +95,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text "Vyber dovednost v seznamu."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -100,6 +110,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -114,6 +126,8 @@ FrameWidgetClass OS_SkillsMenu {
      style Default
      text "Vylepsit (1 bod)"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnReset {
      color 0.25 0.22 0.18 1
@@ -126,6 +140,8 @@ FrameWidgetClass OS_SkillsMenu {
      style Default
      text "Prerozdelit body"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Hint {
      position 20 476
@@ -137,6 +153,8 @@ FrameWidgetClass OS_SkillsMenu {
      ignorepointer 1
      text "Zkusenosti: zombici, zvirata, vareni, farma a cas na serveru. Vylepseni zustava i po smrti."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" center
      "text valign" center
     }
@@ -151,6 +169,8 @@ FrameWidgetClass OS_SkillsMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
    }
   }

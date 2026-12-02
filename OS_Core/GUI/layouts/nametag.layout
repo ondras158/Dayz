@@ -18,6 +18,8 @@ FrameWidgetClass OS_NameTag {
    vexactsize 0
    text ""
    font "gui/fonts/metron"
+   "exact text" 1
+   "exact text size" 14
    "text halign" center
    "text valign" center
   }

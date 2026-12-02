@@ -28,6 +28,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      ignorepointer 1
      text "Osobni garaz"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -68,6 +74,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      style Default
      text "Postavit garaz zde"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSetSpawn {
      color 0.25 0.22 0.18 1
@@ -80,6 +88,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      style Default
      text "Nastavit misto pro vozidlo"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRemove {
      color 0.25 0.22 0.18 1
@@ -92,6 +102,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      style Default
      text "Zrusit garaz"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -104,6 +116,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 290
@@ -115,6 +129,8 @@ FrameWidgetClass OS_PersonalGarageMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

@@ -4,6 +4,9 @@
 class OS_GroupConfig
 {
 	bool Enabled = true;
+	// když je na serveru LBmaster Advanced Groups: skupiny se berou z něj (auta, base, zámky, farmy,
+	// skupinový účet, vysílačka) a naše menu skupiny / značky / jmenovky se vypnou
+	bool UseLBmasterGroups = true;
 
 	// skupinová vysílačka: vysílačky členů (PersonalRadio) se naladí na kanál skupiny
 	bool GroupRadio = true;

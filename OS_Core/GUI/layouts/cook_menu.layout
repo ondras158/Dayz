@@ -28,6 +28,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text "Vareni podle receptu"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text "Suroviny a hrnec / panev mej u sebe (nebo hrnec na ohnisti). Hotove jidlo da bonus."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" center
      "text valign" center
     }
@@ -63,6 +67,8 @@ FrameWidgetClass OS_CookMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Detail1 {
      position 20 392
@@ -74,6 +80,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text "Vyber recept vlevo."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -87,6 +95,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -100,6 +110,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -114,6 +126,8 @@ FrameWidgetClass OS_CookMenu {
      style Default
      text "Uvarit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -126,6 +140,8 @@ FrameWidgetClass OS_CookMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 530
@@ -137,6 +153,8 @@ FrameWidgetClass OS_CookMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

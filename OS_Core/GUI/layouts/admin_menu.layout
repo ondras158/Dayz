@@ -28,6 +28,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text "Admin menu"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text "Hraci online"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -63,6 +67,8 @@ FrameWidgetClass OS_AdminMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRefresh {
      color 0.25 0.22 0.18 1
@@ -75,6 +81,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Obnovit seznam"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Target {
      position 380 52
@@ -86,6 +94,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text "Cil:"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -100,6 +110,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Vylecit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnKill {
      color 0.25 0.22 0.18 1
@@ -112,6 +124,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Zabit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnTpTo {
      color 0.25 0.22 0.18 1
@@ -124,6 +138,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Teleport k nemu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnTpHere {
      color 0.25 0.22 0.18 1
@@ -136,6 +152,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Teleport ke mne"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnGod {
      color 0.25 0.22 0.18 1
@@ -148,6 +166,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Godmode"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass ItemLabel {
      position 380 222
@@ -159,6 +179,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text "Predmet: classname [pocet]  napr. Apple 5"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -181,6 +203,8 @@ FrameWidgetClass OS_AdminMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSpawn {
      color 0.25 0.22 0.18 1
@@ -193,6 +217,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Dat predmet cili"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass ArgLabel {
      position 380 344
@@ -204,6 +230,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text "Castka penez / souradnice X Z / polomer [nazev]"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -226,6 +254,8 @@ FrameWidgetClass OS_AdminMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnMoney {
      color 0.25 0.22 0.18 1
@@ -238,6 +268,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Dat penize cili"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnTpCoords {
      color 0.25 0.22 0.18 1
@@ -250,6 +282,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Teleport na X Z"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnUnlockCar {
      color 0.25 0.22 0.18 1
@@ -262,6 +296,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Odemknout nejblizsi auto"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnPvpAdd {
      color 0.25 0.22 0.18 1
@@ -274,6 +310,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "PvP zona zde"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnPvpRemove {
      color 0.25 0.22 0.18 1
@@ -286,6 +324,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Smazat PvP zonu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnTools {
      color 0.25 0.22 0.18 1
@@ -298,6 +338,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Nastroje (COT)"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -310,6 +352,8 @@ FrameWidgetClass OS_AdminMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 606
@@ -321,6 +365,8 @@ FrameWidgetClass OS_AdminMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

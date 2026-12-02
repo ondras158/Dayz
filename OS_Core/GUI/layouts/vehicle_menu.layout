@@ -28,6 +28,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text "Autocentrum"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" left
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" right
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text "Autobazar"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -76,6 +82,8 @@ FrameWidgetClass OS_VehicleMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBuy {
      color 0.25 0.22 0.18 1
@@ -88,6 +96,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Koupit auto"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass ServiceLabel {
      position 340 56
@@ -99,6 +109,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text "Servis"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -112,6 +124,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -125,6 +139,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -138,6 +154,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -151,6 +169,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -165,6 +185,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Opravit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRefuel {
      color 0.25 0.22 0.18 1
@@ -177,6 +199,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Natankovat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnParts {
      color 0.25 0.22 0.18 1
@@ -189,6 +213,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Doplnit dily"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClaim {
      color 0.25 0.22 0.18 1
@@ -201,6 +227,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Prepsat auto na sebe"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnStore {
      color 0.25 0.22 0.18 1
@@ -213,6 +241,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Ulozit do garaze"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSetSpawn {
      color 0.25 0.22 0.18 1
@@ -225,6 +255,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Nastavit misto spawnu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -237,6 +269,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass GarageLabel {
      position 640 56
@@ -248,6 +282,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text "Garaz"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -270,6 +306,8 @@ FrameWidgetClass OS_VehicleMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRetrieve {
      color 0.25 0.22 0.18 1
@@ -282,6 +320,8 @@ FrameWidgetClass OS_VehicleMenu {
      style Default
      text "Vyzvednout"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 560
@@ -293,6 +333,8 @@ FrameWidgetClass OS_VehicleMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

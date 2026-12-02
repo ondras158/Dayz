@@ -28,6 +28,8 @@ FrameWidgetClass OS_EmoteMenu {
      ignorepointer 1
      text "Emoce a spanek"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -50,6 +52,8 @@ FrameWidgetClass OS_EmoteMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnPlay {
      color 0.25 0.22 0.18 1
@@ -62,6 +66,8 @@ FrameWidgetClass OS_EmoteMenu {
      style Default
      text "Prehrat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -74,6 +80,8 @@ FrameWidgetClass OS_EmoteMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Hint {
      position 20 522
@@ -85,6 +93,8 @@ FrameWidgetClass OS_EmoteMenu {
      ignorepointer 1
      text "Dvojklik = prehrat. Pohyb emoci ukonci."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" center
      "text valign" center
     }
@@ -98,6 +108,8 @@ FrameWidgetClass OS_EmoteMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

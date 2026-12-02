@@ -9,6 +9,7 @@ class OS_GroupInvite
 
 class OS_ServerGroups
 {
+	protected float m_LBSyncTimer;
 	ref OS_GroupConfig m_Cfg;
 	protected ref OS_GroupsData m_Data;
 	protected ref map<string, int> m_PlayerGroup = new map<string, int>;          // Steam ID -> ID skupiny
@@ -94,8 +95,70 @@ class OS_ServerGroups
 		return null;
 	}
 
+	//! skupiny spravuje LBmaster Advanced Groups
+	bool UsesLB()
+	{
+#ifdef LBmaster_Groups
+		return m_Cfg.UseLBmasterGroups;
+#else
+		return false;
+#endif
+	}
+
+#ifdef LBmaster_Groups
+	//! zkratka (tag) LBmaster skupiny hráče, "" = bez skupiny
+	protected string LBTagOf(string steamId)
+	{
+		if (steamId == "")
+			return "";
+		LBGroupManager manager = LBGroupManager.Get();
+		if (!manager)
+			return "";
+		LBGroup lbGroup = manager.GetPlayersGroup(steamId);
+		if (!lbGroup)
+			return "";
+		string tag = lbGroup.shortname;
+		return tag;
+	}
+
+	//! zrcadlo LBmaster skupiny v našich datech (kvůli Id pro auta / zámky a skupinovému účtu)
+	protected OS_Group LBGroupOf(string steamId)
+	{
+		string tag = LBTagOf(steamId);
+		if (tag == "")
+			return null;
+		int hash = tag.Hash();
+		if (hash < 0)
+			hash = -hash;
+		if (hash == 0)
+			hash = 1;
+		OS_Group mirror = GetGroupById(hash);
+		if (!mirror)
+		{
+			mirror = new OS_Group();
+			mirror.Id = hash;
+			mirror.Name = tag;
+			m_Data.Groups.Insert(mirror);
+			SaveData();
+		}
+		LBGroupManager manager = LBGroupManager.Get();
+		LBGroup lbGroup = manager.GetPlayersGroup(steamId);
+		if (lbGroup)
+		{
+			string lbName = lbGroup.name;
+			if (lbName != "")
+				mirror.Name = lbName;
+		}
+		return mirror;
+	}
+#endif
+
 	OS_Group GetGroupOf(string steamId)
 	{
+#ifdef LBmaster_Groups
+		if (UsesLB())
+			return LBGroupOf(steamId);
+#endif
 		int id;
 		if (!m_PlayerGroup.Find(steamId, id))
 			return null;
@@ -117,6 +180,14 @@ class OS_ServerGroups
 	{
 		if (idA == "" || idB == "")
 			return false;
+#ifdef LBmaster_Groups
+		if (UsesLB())
+		{
+			string tagA = LBTagOf(idA);
+			string tagB = LBTagOf(idB);
+			return tagA != "" && tagA == tagB;
+		}
+#endif
 		int groupA;
 		int groupB;
 		if (!m_PlayerGroup.Find(idA, groupA) || !m_PlayerGroup.Find(idB, groupB))
@@ -139,6 +210,8 @@ class OS_ServerGroups
 
 	bool CanWithdraw(OS_Group group, string steamId)
 	{
+		if (group && UsesLB())
+			return true;   // role řeší LBmaster
 		return group && (m_Cfg.MembersCanWithdraw || group.IsManager(steamId));
 	}
 
@@ -174,6 +247,11 @@ class OS_ServerGroups
 		PlayerBase player = OS_Util.FindPlayer(sender);
 		if (!player || !m_Cfg.Enabled)
 			return true;
+		if (UsesLB())
+		{
+			OS_Util.Notify(player, OS_T("Skupina"), OS_T("Skupiny se spravuji v menu LBmaster Advanced Groups."));
+			return true;
+		}
 
 		if (rpcType == OS_RPC_GROUP_ACTION)
 		{
@@ -573,6 +651,22 @@ class OS_ServerGroups
 
 	void OnTick(float deltaTime)
 	{
+		if (UsesLB())
+		{
+			// členství se mění v LBmasteru - klientům občas poslat aktuální ID skupiny (odemykání aut)
+			m_LBSyncTimer += deltaTime;
+			if (m_LBSyncTimer >= 15)
+			{
+				m_LBSyncTimer = 0;
+				array<Man> lbPlayers = new array<Man>;
+				g_Game.GetPlayers(lbPlayers);
+				foreach (Man lbMan : lbPlayers)
+				{
+					SendGroupId(PlayerBase.Cast(lbMan));
+				}
+			}
+			return;   // značky a jmenovky má LBmaster
+		}
 		if (!m_Cfg.Enabled || (!m_Cfg.ShowMapMarkers && !m_Cfg.ShowNameTags))
 			return;
 

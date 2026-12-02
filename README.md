@@ -839,6 +839,17 @@ podlaha / strop, podlaha s otvorem na schody, schody (na další patro).
 (nejde projít zdí), jestli jde chodit po podlaze a schodech a jestli se otevírají dveře. Při chybě pošli log
 Addon Builderu a `script_*.log`.
 
+### Spolupráce s módy LBmaster
+Když jsou na serveru módy od LBmastera (Core, Advanced Groups, Spawn System, Enhanced Banking, Earplugs…),
+OS_Core se jim přizpůsobí (kód se zapne jen když mód běží - `#ifdef LBmaster_Groups` / `LBmaster_Core`):
+- **Skupiny z Advanced Groups** (`Groups.json` → `UseLBmasterGroups: 1`): sdílená auta, přístup do base, stavění
+  v base, kódové zámky (skupina bez kódu), farmy, skupinový účet a vysílačka berou členy LBmaster skupiny.
+  Naše menu skupiny (J), jmenovky a značky spoluhráčů se vypnou - to vše má LBmaster.
+- **Mapa:** klávesu M a značky na mapě má LBmaster, naše mapa na M se vypne.
+- **Špunty:** naše špunty se vypnou (LBmaster Earplugs, taky klávesa N).
+- **Spawn:** při LBmaster Spawn System vypni naše menu spawnu a výbavu: `SpawnZones.json` → `"Enabled": 0`,
+  `Loadouts.json` → `"Enabled": 0` (spacáky a výbavu pak řeší LBmaster).
+
 ### Souřadnice
 - Interaktivní mapa (např. iZurvive): zobrazuje `X / Y` → v konfigu `X` a `Z`.
 - Ve hře: admin menu → pole „Částka / souřadnice / poloměr“ → *Teleport na X Z* (ověříš si, kam bod vede),

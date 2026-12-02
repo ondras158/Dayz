@@ -28,6 +28,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Obchod"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" left
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" right
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Kategorie"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -76,6 +82,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     PanelWidgetClass EditSearchBg {
      color 0 0 0 0.7
@@ -96,6 +104,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSearch {
      color 0.25 0.22 0.18 1
@@ -108,6 +118,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Hledat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     PanelWidgetClass ItemListBg {
      color 0 0 0 0.6
@@ -128,6 +140,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBuy {
      color 0.25 0.22 0.18 1
@@ -140,6 +154,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Koupit vybrane"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass SellLabel {
      position 700 56
@@ -151,6 +167,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Tvoje veci k prodeji"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -173,6 +191,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSell {
      color 0.25 0.22 0.18 1
@@ -185,6 +205,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Prodat vybrane"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -197,6 +219,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnMarket {
      color 0.25 0.22 0.18 1
@@ -209,6 +233,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Bazar hracu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass AdminLabel {
      position 20 566
@@ -220,6 +246,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "ADMIN - cena vybraneho predmetu (-1 = nelze, obe -1 = skryt) / nasobeni cele kategorie"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -233,6 +261,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Nakup"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" left
      "text valign" center
     }
@@ -255,6 +285,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass SellPriceLabel {
      position 200 596
@@ -266,6 +298,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Vykup"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" left
      "text valign" center
     }
@@ -288,6 +322,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSavePrice {
      color 0.25 0.22 0.18 1
@@ -300,6 +336,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Ulozit cenu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass FactorLabel {
      position 600 596
@@ -311,6 +349,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text "Nasobit kat."
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" left
      "text valign" center
     }
@@ -333,6 +373,8 @@ FrameWidgetClass OS_TraderMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBulk {
      color 0.25 0.22 0.18 1
@@ -345,6 +387,8 @@ FrameWidgetClass OS_TraderMenu {
      style Default
      text "Nasobit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 646
@@ -356,6 +400,8 @@ FrameWidgetClass OS_TraderMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

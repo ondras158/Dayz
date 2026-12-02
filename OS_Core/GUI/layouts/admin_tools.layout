@@ -28,6 +28,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Admin nastroje"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Cil:"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Hrac (cil) a admin"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -68,6 +74,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Vysvleknout"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnInvis {
      color 0.25 0.22 0.18 1
@@ -80,6 +88,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Neviditelnost"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnEsp {
      color 0.25 0.22 0.18 1
@@ -92,6 +102,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "ESP"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnFreecam {
      color 0.25 0.22 0.18 1
@@ -104,6 +116,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Freecam"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass ReasonLabel {
      position 20 202
@@ -115,6 +129,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Duvod (kick/ban), Steam ID (unban, admin), pocet XP"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -137,6 +153,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnKick {
      color 0.25 0.22 0.18 1
@@ -149,6 +167,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Kick"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBan {
      color 0.25 0.22 0.18 1
@@ -161,6 +181,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Ban"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnUnban {
      color 0.25 0.22 0.18 1
@@ -173,6 +195,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Unban"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass CarLabel {
      position 20 320
@@ -184,6 +208,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Vozidlo (do 15 m od cile)"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -198,6 +224,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Opravit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnCarDestroy {
      color 0.25 0.22 0.18 1
@@ -210,6 +238,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Znicit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnCarDelete {
      color 0.25 0.22 0.18 1
@@ -222,6 +252,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Smazat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSpawner {
      color 0.25 0.22 0.18 1
@@ -234,6 +266,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Spawner predmetu a vozidel"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnAddAdmin {
      color 0.25 0.22 0.18 1
@@ -246,6 +280,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Pridat admina"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRemoveAdmin {
      color 0.25 0.22 0.18 1
@@ -258,6 +294,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Odebrat admina"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnGiveXp {
      color 0.25 0.22 0.18 1
@@ -270,6 +308,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Dat zkusenosti cili (pocet z pole)"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass TimeLabel {
      position 440 84
@@ -281,6 +321,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Cas"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -295,6 +337,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "6:00"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnNoon {
      color 0.25 0.22 0.18 1
@@ -307,6 +351,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "12:00"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnEvening {
      color 0.25 0.22 0.18 1
@@ -319,6 +365,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "18:00"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnNight {
      color 0.25 0.22 0.18 1
@@ -331,6 +379,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "0:00"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     PanelWidgetClass EditTimeBg {
      color 0 0 0 0.7
@@ -351,6 +401,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSetTime {
      color 0.25 0.22 0.18 1
@@ -363,6 +415,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Nastavit cas"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass WeatherLabel {
      position 440 210
@@ -374,6 +428,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Pocasi"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -388,6 +444,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Jasno"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnCloudy {
      color 0.25 0.22 0.18 1
@@ -400,6 +458,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Zatazeno"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRain {
      color 0.25 0.22 0.18 1
@@ -412,6 +472,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Dest"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnStorm {
      color 0.25 0.22 0.18 1
@@ -424,6 +486,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Bourka"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnFog {
      color 0.25 0.22 0.18 1
@@ -436,6 +500,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Mlha"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Hint1 {
      position 440 380
@@ -447,6 +513,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Mapa (M): dvojklik = teleport cile"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -460,6 +528,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "Freecam: klavesa End, Shift+End = teleport"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -473,6 +543,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text "WASD, mys, Q/E dolu/nahoru, Shift rychle"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -487,6 +559,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Odemknout zamek"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnLockReset {
      color 0.25 0.22 0.18 1
@@ -499,6 +573,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Smazat kod"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnBaseRemove {
      color 0.25 0.22 0.18 1
@@ -511,6 +587,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Smazat base"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnAirdropHere {
      color 0.25 0.22 0.18 1
@@ -523,6 +601,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Airdrop u cile"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnAirdropRandom {
      color 0.25 0.22 0.18 1
@@ -535,6 +615,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Airdrop nahodne"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnConvoy {
      color 0.25 0.22 0.18 1
@@ -547,6 +629,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Vyslat konvoj"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -559,6 +643,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 604
@@ -570,6 +656,8 @@ FrameWidgetClass OS_AdminToolsMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

@@ -28,6 +28,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      ignorepointer 1
      text "Spawner"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      ignorepointer 1
      text "Cil:"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" center
      "text valign" center
     }
@@ -63,6 +67,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnSearch {
      color 0.25 0.22 0.18 1
@@ -75,6 +81,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      style Default
      text "Hledat"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     PanelWidgetClass ResultListBg {
      color 0 0 0 0.6
@@ -95,6 +103,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass CountLabel {
      position 20 464
@@ -106,6 +116,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      ignorepointer 1
      text "Pocet"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 18
      "text halign" left
      "text valign" center
     }
@@ -128,6 +140,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      hexactsize 1
      vexactsize 1
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnToInv {
      color 0.25 0.22 0.18 1
@@ -140,6 +154,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      style Default
      text "Do inventare cile"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnToGround {
      color 0.25 0.22 0.18 1
@@ -152,6 +168,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      style Default
      text "Na zem k cili"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnVehicle {
      color 0.25 0.22 0.18 1
@@ -164,6 +182,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      style Default
      text "Spawnout vozidlo"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnClose {
      color 0.25 0.22 0.18 1
@@ -176,6 +196,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 600
@@ -187,6 +209,8 @@ FrameWidgetClass OS_AdminSpawnMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }

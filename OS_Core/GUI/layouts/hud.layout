@@ -37,6 +37,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
      "text halign" left
      "text valign" center
     }
@@ -50,6 +52,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -63,6 +67,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -98,6 +104,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -111,6 +119,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -146,6 +156,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -159,6 +171,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -194,6 +208,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -207,6 +223,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -242,6 +260,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -255,6 +275,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -290,6 +312,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -303,6 +327,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -338,6 +364,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -351,6 +379,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -386,6 +416,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" right
      "text valign" center
     }
@@ -410,6 +442,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -423,6 +457,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -436,6 +472,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -449,6 +487,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -462,6 +502,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -475,6 +517,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -488,6 +532,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -512,6 +558,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -525,6 +573,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -538,6 +588,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -551,6 +603,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -564,6 +618,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -588,6 +644,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" left
      "text valign" center
     }
@@ -601,6 +659,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -614,6 +674,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -627,6 +689,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -640,6 +704,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -653,6 +719,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -666,6 +734,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 13
      "text halign" left
      "text valign" center
     }
@@ -690,6 +760,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }
@@ -703,6 +775,8 @@ FrameWidgetClass OS_Hud {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 14
      "text halign" left
      "text valign" center
     }

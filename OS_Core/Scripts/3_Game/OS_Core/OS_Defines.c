@@ -2,7 +2,7 @@
 
 const string OS_DIR = "$profile:OS_Core/";
 const string OS_TAG = "[OS_Core] ";
-const string OS_VERSION = "2026-12-02b";   // verze buildu - vypisuje se do logu serveru i hry
+const string OS_VERSION = "2026-12-02c";   // verze buildu - vypisuje se do logu serveru i hry
 const string OS_LAYOUT_DIR = "OS_Core/GUI/layouts/";
 
 // ID vzdálených volání (RPC). Musí být unikátní - neměň je, pokud nemusíš.

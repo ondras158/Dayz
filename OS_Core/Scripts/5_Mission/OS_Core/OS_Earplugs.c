@@ -46,6 +46,10 @@ class OS_Earplugs
 	//! každý snímek; placerActive = N právě slouží ke zrušení umísťování
 	void Update(bool placerActive)
 	{
+#ifdef LBmaster_Core
+		if (g_Game)
+			return;   // na serveru je LBmaster - špunty řeší jeho mód Earplugs (taky na N)
+#endif
 		if (!g_Game.GetSoundScene())
 			return;
 

@@ -51,8 +51,11 @@ modded class MissionGameplay
 		if (OS_Keys.Pressed("UAOSFreecam") && OS_ClientAdmin.IsAdmin && OS_Client.Get())
 			OS_Client.Get().GetFreecam().Toggle();
 
+#ifndef LBmaster_Groups
+		// s LBmaster Advanced Groups otevírá mapu na M jeho mód
 		if (OS_Keys.Pressed("UAOSMap") && OS_ClientZones.MapWithoutItem)
 			OS_OpenMap();
+#endif
 	}
 
 	//! mapa bez mapy v inventáři (PvP.json: MapWithoutItem)

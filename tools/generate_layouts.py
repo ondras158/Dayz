@@ -21,11 +21,20 @@ def props(x, y, w, h):
 """
 
 
+def text_size(font, h):
+    """pevná velikost písma (bez ní se text roztahuje na celou výšku prvku)"""
+    if "28" in font:
+        return 24
+    return max(12, min(18, int(h * 0.6)))
+
+
 def text(name, x, y, w, h, txt, font="gui/fonts/metron", align="left"):
     return f"""TextWidgetClass {name} {{
 {props(x, y, w, h)} ignorepointer 1
  text "{txt}"
  font "{font}"
+ "exact text" 1
+ "exact text size" {text_size(font, h)}
  "text halign" {align}
  "text valign" center
 }}"""
@@ -37,6 +46,8 @@ def button(name, x, y, w, h, txt):
 {props(x, y, w, h)} style Default
  text "{txt}"
  font "gui/fonts/metron"
+ "exact text" 1
+ "exact text size" 16
 }}"""
 
 
@@ -48,6 +59,8 @@ def listbox(name, x, y, w, h):
 }}
 TextListboxWidgetClass {name} {{
 {props(x + 4, y + 4, w - 8, h - 8)} font "gui/fonts/metron"
+ "exact text" 1
+ "exact text size" 16
 }}"""
 
 
@@ -59,6 +72,8 @@ def edit(name, x, y, w, h):
 }}
 EditBoxWidgetClass {name} {{
 {props(x + 6, y + 2, w - 12, h - 4)} font "gui/fonts/metron"
+ "exact text" 1
+ "exact text size" 16
 }}"""
 
 
@@ -252,6 +267,8 @@ NAMETAG = """FrameWidgetClass OS_NameTag {
    vexactsize 0
    text ""
    font "gui/fonts/metron"
+   "exact text" 1
+   "exact text size" 14
    "text halign" center
    "text valign" center
   }
@@ -303,6 +320,8 @@ PLACER = """FrameWidgetClass OS_Placer {
    vexactsize 1
    text ""
    font "gui/fonts/metron"
+   "exact text" 1
+   "exact text size" 18
    "text halign" center
    "text valign" center
   }
@@ -437,6 +456,8 @@ def hud_text(name, x, y, w, h, txt="", align="left", font="gui/fonts/metron"):
 {props(x, y, w, h)} ignorepointer 1
  text "{txt}"
  font "{font}"
+ "exact text" 1
+ "exact text size" {max(12, min(16, int(h * 0.7)))}
  "text halign" {align}
  "text valign" center
 }}"""
@@ -545,6 +566,8 @@ LAYOUTS["sleep.layout"] = """FrameWidgetClass OS_Sleep {
    vexactsize 1
    text ""
    font "gui/fonts/metron28"
+   "exact text" 1
+   "exact text size" 28
    "text halign" center
    "text valign" center
   }

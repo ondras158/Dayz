@@ -28,6 +28,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text "Base"
      font "gui/fonts/metron28"
+     "exact text" 1
+     "exact text size" 24
      "text halign" center
      "text valign" center
     }
@@ -41,6 +43,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -54,6 +58,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -67,6 +73,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -81,6 +89,8 @@ FrameWidgetClass OS_BaseMenu {
      style Default
      text "Zalozit base"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnUpgrade {
      color 0.25 0.22 0.18 1
@@ -93,6 +103,8 @@ FrameWidgetClass OS_BaseMenu {
      style Default
      text "Zvetsit polomer"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     ButtonWidgetClass BtnRemove {
      color 0.25 0.22 0.18 1
@@ -105,6 +117,8 @@ FrameWidgetClass OS_BaseMenu {
      style Default
      text "Zrusit base"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Hint {
      position 20 256
@@ -116,6 +130,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text "Kodovy zamek na branu: majitel a skupina odemknou bez kodu"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
@@ -130,6 +146,8 @@ FrameWidgetClass OS_BaseMenu {
      style Default
      text "Zavrit"
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 16
     }
     TextWidgetClass Status {
      position 20 350
@@ -141,6 +159,8 @@ FrameWidgetClass OS_BaseMenu {
      ignorepointer 1
      text ""
      font "gui/fonts/metron"
+     "exact text" 1
+     "exact text size" 15
      "text halign" center
      "text valign" center
     }
