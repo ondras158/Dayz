@@ -33,7 +33,10 @@ class OS_Client
 		UAInput testInput = GetUApi().GetInputByName("UAOSMap");
 		string inputsState = "NE (pouzivaji se vychozi klavesy)";
 		if (testInput)
-			inputsState = "ano";
+		{
+			int bindings = testInput.BindingCount();
+			inputsState = "ano, prirazenych klaves: " + bindings.ToString();
+		}
 		Print(OS_TAG + "Klient spusten, verze " + OS_VERSION + ", klavesy z Inputs.xml: " + inputsState);
 		DayZGame.Event_OnRPC.Insert(OnRPC);
 	}

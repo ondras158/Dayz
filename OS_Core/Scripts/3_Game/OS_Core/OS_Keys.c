@@ -32,28 +32,33 @@ class OS_Keys
 		return -1;
 	}
 
-	//! stisk v tomto snímku
+	//! stisk v tomto snímku: přiřazená klávesa z Nastavení NEBO výchozí klávesa
+	//! (akce může existovat i bez přiřazené klávesy, když se Inputs.xml nenačte celý)
 	static bool Pressed(string inputName)
 	{
+		bool pressed = false;
 		UAInput input = GetUApi().GetInputByName(inputName);
-		if (input)
-			return input.LocalPress();
+		if (input && input.LocalPress())
+			pressed = true;
 
 		int key = DefaultKey(inputName);
-		if (key < 0)
-			return false;
-		bool down = KeyState(key) != 0;
-		bool was = false;
-		s_WasDown.Find(inputName, was);
-		s_WasDown.Set(inputName, down);
-		return down && !was;
+		if (key >= 0)
+		{
+			bool down = KeyState(key) != 0;
+			bool was = false;
+			s_WasDown.Find(inputName, was);
+			s_WasDown.Set(inputName, down);
+			if (down && !was)
+				pressed = true;
+		}
+		return pressed;
 	}
 
 	//! drží se (0..1)
 	static float Value(string inputName)
 	{
 		UAInput input = GetUApi().GetInputByName(inputName);
-		if (input)
+		if (input && input.LocalValue() > 0)
 			return input.LocalValue();
 		int key = DefaultKey(inputName);
 		if (key >= 0 && KeyState(key) != 0)
