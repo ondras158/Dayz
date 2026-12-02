@@ -851,6 +851,9 @@ OS_Core se jim přizpůsobí (kód se zapne jen když mód běží - `#ifdef LBm
   (obchod, auta, bazar, farmy…) je ATM účet LBmastera. Výplaty hráčům, kteří nejsou online (bazar), se podrží
   a připíšou se po připojení. Naše bankomaty se vypnou. Naše bankovky `OS_Money_1` … `OS_Money_5000`
   přidej do nastavení měny LBmastera (s hodnotou 1 … 5000), aby je jeho bankomat bral.
+- **Bankovky LBmastera v obchodech:** do `Bank.json` → `ExtraCash` doplň jeho bankovky
+  (`{ "ClassName": "…", "Value": 100 }`). Obchod, auta, bazar atd. je pak berou jako hotovost spolu s `OS_Money`.
+  `PayoutInExtraCash: 1` = obchod vrací drobné a vyplácí prodeje v jeho bankovkách místo našich.
 - **Spawn:** při LBmaster Spawn System vypni naše menu spawnu a výbavu: `SpawnZones.json` → `"Enabled": 0`,
   `Loadouts.json` → `"Enabled": 0` (spacáky a výbavu pak řeší LBmaster).
 

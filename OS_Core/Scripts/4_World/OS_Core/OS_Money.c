@@ -85,22 +85,70 @@ class OS_Money : Inventory_Base
 
 	// --------------------------------------------------------- práce s hotovostí hráče (server)
 
-	//! balíčky hráče seřazené od nejvyšší hodnoty
-	protected static void Collect(PlayerBase player, array<OS_Money> result)
+	protected static ref array<ref OS_CashItem> s_Extra = new array<ref OS_CashItem>;
+	protected static bool s_PayoutExtra;
+
+	//! server: další předměty, které platí jako hotovost (Bank.json ExtraCash)
+	static void SetExtraCash(array<ref OS_CashItem> extra, bool payoutExtra)
+	{
+		s_Extra.Clear();
+		if (extra)
+		{
+			foreach (OS_CashItem cashItem : extra)
+			{
+				if (cashItem && cashItem.ClassName != "" && cashItem.Value > 0)
+					s_Extra.Insert(cashItem);
+			}
+		}
+		s_PayoutExtra = payoutExtra && s_Extra.Count() > 0;
+	}
+
+	//! hodnota jedné bankovky předmětu (0 = není hotovost)
+	protected static int CashValue(EntityAI ent)
+	{
+		OS_Money money = OS_Money.Cast(ent);
+		if (money)
+			return money.OS_GetDenomination();
+		string type = ent.GetType();
+		foreach (OS_CashItem cashItem : s_Extra)
+		{
+			if (cashItem.ClassName == type)
+				return cashItem.Value;
+		}
+		return 0;
+	}
+
+	//! počet bankovek v předmětu (balíček = množství)
+	protected static int CashCount(ItemBase item)
+	{
+		if (item.HasQuantity() && item.GetQuantityMax() > 1)
+			return Math.Round(item.GetQuantity());
+		return 1;
+	}
+
+	//! hotovost hráče seřazená od nejvyšší hodnoty
+	protected static void Collect(PlayerBase player, array<ItemBase> result)
 	{
 		array<EntityAI> items = new array<EntityAI>;
 		player.GetInventory().EnumerateInventory(InventoryTraversalType.PREORDER, items);
-
-		// všechny hodnoty (i ty, které server už nevydává - hráč je pořád může utratit)
-		array<int> allValues = Supported();
-		foreach (int denomination : allValues)
+		array<ItemBase> cash = new array<ItemBase>;
+		foreach (EntityAI ent : items)
 		{
-			foreach (EntityAI ent : items)
+			ItemBase ib = ItemBase.Cast(ent);
+			if (ib && !ib.IsRuined() && CashValue(ib) > 0)
+				cash.Insert(ib);
+		}
+		// řazení od nejvyšší hodnoty (výběrem)
+		while (cash.Count() > 0)
+		{
+			int bestIndex = 0;
+			for (int c = 1; c < cash.Count(); c++)
 			{
-				OS_Money money = OS_Money.Cast(ent);
-				if (money && !money.IsRuined() && money.OS_GetDenomination() == denomination)
-					result.Insert(money);
+				if (CashValue(cash[c]) > CashValue(cash[bestIndex]))
+					bestIndex = c;
 			}
+			result.Insert(cash[bestIndex]);
+			cash.Remove(bestIndex);
 		}
 	}
 
@@ -110,29 +158,30 @@ class OS_Money : Inventory_Base
 		if (!player)
 			return 0;
 
-		array<OS_Money> stacks = new array<OS_Money>;
+		array<ItemBase> stacks = new array<ItemBase>;
 		Collect(player, stacks);
 
 		int total = 0;
-		foreach (OS_Money stack : stacks)
+		foreach (ItemBase stack : stacks)
 		{
-			total += stack.OS_GetAmount();
+			total += CashValue(stack) * CashCount(stack);
 		}
 		return total;
 	}
 
-	protected static void RemoveNotes(OS_Money stack, int notes)
+	protected static void RemoveNotes(ItemBase stack, int notes)
 	{
 		if (notes <= 0)
 			return;
-		if (notes >= stack.OS_GetNotes())
+		int have = CashCount(stack);
+		if (notes >= have)
 			g_Game.ObjectDelete(stack);
 		else
-			stack.SetQuantity(stack.OS_GetNotes() - notes);
+			stack.SetQuantity(have - notes);
 	}
 
 	//! Odebere hotovost a vrátí drobné. false = hráč nemá dost.
-	//! leftover = část drobných pod 10 Kr, kterou nejde vrátit v bankovkách (volající ji dá na účet)
+	//! leftover = část drobných, kterou nejde vrátit v bankovkách (volající ji dá na účet)
 	static bool TakeCash(PlayerBase player, int amount, out int leftover)
 	{
 		leftover = 0;
@@ -141,16 +190,16 @@ class OS_Money : Inventory_Base
 		if (CountCash(player) < amount)
 			return false;
 
-		array<OS_Money> stacks = new array<OS_Money>;
+		array<ItemBase> stacks = new array<ItemBase>;
 		Collect(player, stacks);
 
 		// 1) zaplatit co nejpřesněji od největších bankovek
 		int remaining = amount;
-		array<OS_Money> leftoverStacks = new array<OS_Money>;
-		foreach (OS_Money stack : stacks)
+		array<ItemBase> leftoverStacks = new array<ItemBase>;
+		foreach (ItemBase stack : stacks)
 		{
-			int denomination = stack.OS_GetDenomination();
-			int notes = stack.OS_GetNotes();
+			int denomination = CashValue(stack);
+			int notes = CashCount(stack);
 			int use = remaining / denomination;
 			if (use > notes)
 				use = notes;
@@ -165,66 +214,94 @@ class OS_Money : Inventory_Base
 			return true;
 
 		// 2) zbytek zaplatit nejmenší bankovkou, která stačí, a vrátit drobné
-		OS_Money breakStack;
-		foreach (OS_Money candidate : leftoverStacks)
+		ItemBase breakStack;
+		foreach (ItemBase candidate : leftoverStacks)
 		{
-			if (candidate && candidate.OS_GetDenomination() >= remaining)
+			if (candidate && CashValue(candidate) >= remaining)
 			{
-				if (!breakStack || candidate.OS_GetDenomination() < breakStack.OS_GetDenomination())
+				if (!breakStack || CashValue(candidate) < CashValue(breakStack))
 					breakStack = candidate;
 			}
 		}
 
 		if (!breakStack)
 		{
-			// nemělo by nastat (celkem má dost), pro jistotu vzít libovolnou zbývající bankovku
 			if (leftoverStacks.Count() == 0)
 				return false;
 			breakStack = leftoverStacks[0];
 		}
 
-		int change = breakStack.OS_GetDenomination() - remaining;
+		int change = CashValue(breakStack) - remaining;
 		RemoveNotes(breakStack, 1);
 		leftover = GiveCash(player, change);
 		return true;
 	}
 
+	//! vydá jeden druh bankovky; vrací počet, který se nepodařilo vydat
+	protected static int GiveNotes(PlayerBase player, string type, int notes)
+	{
+		int safety = 0;
+		while (notes > 0 && safety < 200)
+		{
+			safety++;
+			ItemBase stack = ItemBase.Cast(OS_Util.GiveItem(player, type));
+			if (!stack)
+			{
+				Print(OS_TAG + "CHYBA: nepodarilo se vytvorit hotovost " + type);
+				return notes;
+			}
+			if (stack.HasQuantity() && stack.GetQuantityMax() > 1)
+			{
+				int max = stack.GetQuantityMax();
+				int chunk = notes;
+				if (chunk > max)
+					chunk = max;
+				stack.SetQuantity(chunk);
+				notes -= chunk;
+			}
+			else
+			{
+				notes -= 1;
+			}
+		}
+		return notes;
+	}
+
 	//! Vydá hotovost v bankovkách (do inventáře, co se nevejde, na zem).
-	//! Vrací zbytek pod 10 Kr, který v bankovkách vyplatit nejde.
+	//! Vrací zbytek, který v bankovkách vyplatit nejde.
 	static int GiveCash(PlayerBase player, int amount)
 	{
 		if (amount <= 0)
 			return 0;
+
+		if (s_PayoutExtra)
+		{
+			// bankovky z jiného módu, od nejvyšší
+			array<ref OS_CashItem> sorted = new array<ref OS_CashItem>;
+			foreach (OS_CashItem extraItem : s_Extra)
+			{
+				int pos = 0;
+				while (pos < sorted.Count() && sorted[pos].Value > extraItem.Value)
+					pos++;
+				sorted.InsertAt(extraItem, pos);
+			}
+			foreach (OS_CashItem payItem : sorted)
+			{
+				int payNotes = amount / payItem.Value;
+				amount -= payNotes * payItem.Value;
+				int missed = GiveNotes(player, payItem.ClassName, payNotes);
+				amount += missed * payItem.Value;
+			}
+			return amount;
+		}
 
 		array<int> denominations = Denominations();
 		foreach (int denomination : denominations)
 		{
 			int notes = amount / denomination;
 			amount -= notes * denomination;
-
-			int safety = 0;
-			while (notes > 0 && safety < 50)
-			{
-				safety++;
-
-				OS_Money stack = OS_Money.Cast(OS_Util.GiveItem(player, "OS_Money_" + denomination.ToString()));
-				if (!stack)
-				{
-					Print(OS_TAG + "CHYBA: nepodarilo se vytvorit OS_Money_" + denomination.ToString());
-					return amount + notes * denomination;
-				}
-
-				int max = stack.GetQuantityMax();
-				if (max <= 0)
-					max = 100;
-
-				int chunk = notes;
-				if (chunk > max)
-					chunk = max;
-
-				stack.SetQuantity(chunk);
-				notes -= chunk;
-			}
+			int notGiven = GiveNotes(player, "OS_Money_" + denomination.ToString(), notes);
+			amount += notGiven * denomination;
 		}
 		return amount;
 	}

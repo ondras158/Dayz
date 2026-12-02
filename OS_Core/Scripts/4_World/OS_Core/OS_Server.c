@@ -55,6 +55,7 @@ class OS_Server
 		OS_BankConfig bankCfg = OS_ServerBank.LoadConfig();
 		string currency = bankCfg.CurrencyName;
 		OS_Money.SetDenominations(bankCfg.Denominations);
+		OS_Money.SetExtraCash(bankCfg.ExtraCash, bankCfg.PayoutInExtraCash);
 #ifdef LBmaster_Core
 		OS_Wallets.s_UseLB = bankCfg.UseLBmasterBanking;
 		if (OS_Wallets.s_UseLB)

@@ -17,6 +17,19 @@ class OS_AtmLocation
 	}
 }
 
+//! další předmět, který platí jako hotovost (např. bankovky LBmastera)
+class OS_CashItem
+{
+	string ClassName;
+	int Value;
+
+	void OS_CashItem(string className = "", int value = 0)
+	{
+		ClassName = className;
+		Value = value;
+	}
+}
+
 class OS_BankConfig
 {
 	// Měna - platí pro celý mód (obchod, auta, bankomat).
@@ -28,6 +41,11 @@ class OS_BankConfig
 	// LBmaster Enhanced Banking (LBmaster Core): bankovní účet = jeho ATM účet, naše bankomaty se vypnou.
 	// Naše bankovky OS_Money_* přidej do jeho nastavení měny, aby je jeho bankomat bral.
 	bool UseLBmasterBanking = true;
+
+	// další hotovost: předměty z jiných módů (bankovky LBmastera) - obchody je berou jako peníze.
+	// Příklad: { "ClassName": "NázevTřídyBankovky", "Value": 100 }. Balíček s množstvím = víc bankovek.
+	ref array<ref OS_CashItem> ExtraCash = new array<ref OS_CashItem>;
+	bool PayoutInExtraCash = false;   // true = obchod vrací / vyplácí v těchto bankovkách místo OS_Money
 
 	bool UseCash = true;            // obchod, autobazar i servis platí a vyplácí v hotovosti (předmět OS_Money)
 	bool ShopsAcceptBank = false;   // když hotovost nestačí, doplatit z účtu (jako platba kartou)
