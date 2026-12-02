@@ -25,6 +25,10 @@ class OS_BankConfig
 	// Bankovky, které se vydávají (z hodnot 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000)
 	ref array<int> Denominations = new array<int>;
 
+	// LBmaster Enhanced Banking (LBmaster Core): bankovní účet = jeho ATM účet, naše bankomaty se vypnou.
+	// Naše bankovky OS_Money_* přidej do jeho nastavení měny, aby je jeho bankomat bral.
+	bool UseLBmasterBanking = true;
+
 	bool UseCash = true;            // obchod, autobazar i servis platí a vyplácí v hotovosti (předmět OS_Money)
 	bool ShopsAcceptBank = false;   // když hotovost nestačí, doplatit z účtu (jako platba kartou)
 	float DepositFeePercent = 0;    // poplatek za vklad v %

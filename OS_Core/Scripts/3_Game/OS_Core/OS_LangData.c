@@ -530,6 +530,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Chyba pri ukladani garaze.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Auto vyzvednuto - stoji na parkovisti.");
 		m.Set("Neznamy hrac", "Neznamy hrac");
+		m.Set("Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).", "Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).");
 		m.Set("Spunty: %1 %", "Spunty: %1 %");
 		m.Set("Zdravi", "Zdravi");
 		m.Set("Jidlo", "Jidlo");
@@ -662,11 +663,11 @@ class OS_LangData
 		m.Set("Clenove: %1 / %2   Tvoje role: %3", "Clenove: %1 / %2   Tvoje role: %3");
 		m.Set("Nejsi v zadne skupine. Zaloz si vlastni nebo prijmi pozvanku.", "Nejsi v zadne skupine. Zaloz si vlastni nebo prijmi pozvanku.");
 		m.Set("%1  (online)", "%1  (online)");
-		m.Set("%1  (offline)", "%1  (offline)");
 	}
 
 	protected static void Fill_cs_4(map<string, string> m)
 	{
+		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Ucet skupiny: %1%2 (vklad / vyber v bankomatu)");
 		m.Set("Maximum mist (%1)", "Maximum mist (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Koupit dalsi misto (%1%2)");
@@ -816,11 +817,11 @@ class OS_LangData
 		m.Set("Vyber nabidku vlevo.", "Vyber nabidku vlevo.");
 		m.Set("Stahnout jde jen tvoje nabidka.", "Stahnout jde jen tvoje nabidka.");
 		m.Set("Vyber vec nebo auto vpravo.", "Vyber vec nebo auto vpravo.");
-		m.Set("Zadej cenu.", "Zadej cenu.");
 	}
 
 	protected static void Fill_cs_5(map<string, string> m)
 	{
+		m.Set("Zadej cenu.", "Zadej cenu.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Osobni garaze jsou na serveru vypnute.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Tvoje garaz: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.");
@@ -1401,6 +1402,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Error while saving the garage.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Car retrieved - it's waiting at the parking spot.");
 		m.Set("Neznamy hrac", "Unknown player");
+		m.Set("Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).", "%1 credited to your account (sales / refunds while you were offline).");
 		m.Set("Spunty: %1 %", "Earplugs: %1 %");
 		m.Set("Zdravi", "Health");
 		m.Set("Jidlo", "Food");
@@ -1533,11 +1535,11 @@ class OS_LangData
 		m.Set("Clenove: %1 / %2   Tvoje role: %3", "Members: %1 / %2   Your role: %3");
 		m.Set("Nejsi v zadne skupine. Zaloz si vlastni nebo prijmi pozvanku.", "You are not in any group. Create your own or accept an invite.");
 		m.Set("%1  (online)", "%1  (online)");
-		m.Set("%1  (offline)", "%1  (offline)");
 	}
 
 	protected static void Fill_en_4(map<string, string> m)
 	{
+		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Group account: %1%2 (deposit / withdraw at an ATM)");
 		m.Set("Maximum mist (%1)", "Maximum slots (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Buy another slot (%1%2)");
@@ -1687,11 +1689,11 @@ class OS_LangData
 		m.Set("Vyber nabidku vlevo.", "Select a listing on the left.");
 		m.Set("Stahnout jde jen tvoje nabidka.", "You can only withdraw your own listing.");
 		m.Set("Vyber vec nebo auto vpravo.", "Select an item or car on the right.");
-		m.Set("Zadej cenu.", "Enter a price.");
 	}
 
 	protected static void Fill_en_5(map<string, string> m)
 	{
+		m.Set("Zadej cenu.", "Enter a price.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Personal garages are disabled on the server.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Your garage: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "You are at the garage - key B = store / retrieve vehicle.");
@@ -2272,6 +2274,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Fehler beim Speichern der Garage.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Auto abgeholt - es steht auf dem Parkplatz.");
 		m.Set("Neznamy hrac", "Unbekannter Spieler");
+		m.Set("Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).", "%1 wurde deinem Konto gutgeschrieben (Verkäufe / Erstattungen, während du offline warst).");
 		m.Set("Spunty: %1 %", "Ohrstöpsel: %1 %");
 		m.Set("Zdravi", "Gesundheit");
 		m.Set("Jidlo", "Essen");
@@ -2404,11 +2407,11 @@ class OS_LangData
 		m.Set("Clenove: %1 / %2   Tvoje role: %3", "Mitglieder: %1 / %2   Deine Rolle: %3");
 		m.Set("Nejsi v zadne skupine. Zaloz si vlastni nebo prijmi pozvanku.", "Du bist in keiner Gruppe. Gründe eine eigene oder nimm eine Einladung an.");
 		m.Set("%1  (online)", "%1  (online)");
-		m.Set("%1  (offline)", "%1  (offline)");
 	}
 
 	protected static void Fill_de_4(map<string, string> m)
 	{
+		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Gruppenkonto: %1%2 (Ein-/Auszahlung am Geldautomaten)");
 		m.Set("Maximum mist (%1)", "Maximale Plätze (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Weiteren Platz kaufen (%1%2)");
@@ -2558,11 +2561,11 @@ class OS_LangData
 		m.Set("Vyber nabidku vlevo.", "Wähle links ein Angebot.");
 		m.Set("Stahnout jde jen tvoje nabidka.", "Zurückziehen kannst du nur dein eigenes Angebot.");
 		m.Set("Vyber vec nebo auto vpravo.", "Wähle rechts einen Gegenstand oder ein Auto.");
-		m.Set("Zadej cenu.", "Gib einen Preis ein.");
 	}
 
 	protected static void Fill_de_5(map<string, string> m)
 	{
+		m.Set("Zadej cenu.", "Gib einen Preis ein.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Eigene Garagen sind auf dem Server deaktiviert.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Deine Garage: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Du bist an der Garage - Taste B = Fahrzeug einlagern / abholen.");
@@ -3143,6 +3146,7 @@ class OS_LangData
 		m.Set("Chyba pri ukladani garaze.", "Błąd przy zapisie garażu.");
 		m.Set("Auto vyzvednuto - stoji na parkovisti.", "Pojazd odebrany - stoi na parkingu.");
 		m.Set("Neznamy hrac", "Nieznany gracz");
+		m.Set("Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).", "Na konto wpłynęło %1 (sprzedaż / zwroty, gdy byłeś offline).");
 		m.Set("Spunty: %1 %", "Zatyczki: %1 %");
 		m.Set("Zdravi", "Zdrowie");
 		m.Set("Jidlo", "Jedzenie");
@@ -3275,11 +3279,11 @@ class OS_LangData
 		m.Set("Clenove: %1 / %2   Tvoje role: %3", "Członkowie: %1 / %2   Twoja rola: %3");
 		m.Set("Nejsi v zadne skupine. Zaloz si vlastni nebo prijmi pozvanku.", "Nie należysz do żadnej grupy. Załóż własną lub przyjmij zaproszenie.");
 		m.Set("%1  (online)", "%1  (online)");
-		m.Set("%1  (offline)", "%1  (offline)");
 	}
 
 	protected static void Fill_pl_4(map<string, string> m)
 	{
+		m.Set("%1  (offline)", "%1  (offline)");
 		m.Set("Ucet skupiny: %1%2 (vklad / vyber v bankomatu)", "Konto grupy: %1%2 (wpłata / wypłata w bankomacie)");
 		m.Set("Maximum mist (%1)", "Maksimum miejsc (%1)");
 		m.Set("Koupit dalsi misto (%1%2)", "Kup kolejne miejsce (%1%2)");
@@ -3429,11 +3433,11 @@ class OS_LangData
 		m.Set("Vyber nabidku vlevo.", "Wybierz ofertę po lewej.");
 		m.Set("Stahnout jde jen tvoje nabidka.", "Wycofać można tylko własną ofertę.");
 		m.Set("Vyber vec nebo auto vpravo.", "Wybierz przedmiot lub pojazd po prawej.");
-		m.Set("Zadej cenu.", "Wpisz cenę.");
 	}
 
 	protected static void Fill_pl_5(map<string, string> m)
 	{
+		m.Set("Zadej cenu.", "Wpisz cenę.");
 		m.Set("Osobni garaze jsou na serveru vypnute.", "Własne garaże są na serwerze wyłączone.");
 		m.Set("Tvoje garaz: %1 / %2   (%3 m)", "Twój garaż: %1 / %2   (%3 m)");
 		m.Set("Jsi u garaze - klavesa B = ulozit / vyzvednout vozidlo.", "Jesteś przy garażu - klawisz B = zaparkuj / odbierz pojazd.");

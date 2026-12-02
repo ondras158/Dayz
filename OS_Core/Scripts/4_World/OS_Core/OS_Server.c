@@ -55,6 +55,11 @@ class OS_Server
 		OS_BankConfig bankCfg = OS_ServerBank.LoadConfig();
 		string currency = bankCfg.CurrencyName;
 		OS_Money.SetDenominations(bankCfg.Denominations);
+#ifdef LBmaster_Core
+		OS_Wallets.s_UseLB = bankCfg.UseLBmasterBanking;
+		if (OS_Wallets.s_UseLB)
+			Print(OS_TAG + "Banka: pouziva se LBmaster Enhanced Banking (ATM ucet)");
+#endif
 
 		m_Loadouts = new OS_ServerLoadouts();
 		m_Spawns = new OS_ServerSpawns();
@@ -131,6 +136,7 @@ class OS_Server
 			m_Groups.SendGroupId(player);
 			m_Death.RememberCharacter(player);
 			m_Death.SendBedClasses(player);
+			m_Wallets.FlushToLB(player);
 			m_Airdrops.SendPlanes(player);
 			if (m_Groups.m_Cfg.AutoTuneOnJoin)
 				m_Groups.TuneRadios(player, false);

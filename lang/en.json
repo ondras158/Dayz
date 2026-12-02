@@ -466,6 +466,7 @@
  "Chyba pri ukladani garaze.": "Error while saving the garage.",
  "Auto vyzvednuto - stoji na parkovisti.": "Car retrieved - it's waiting at the parking spot.",
  "Neznamy hrac": "Unknown player",
+ "Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).": "%1 credited to your account (sales / refunds while you were offline).",
  "Spunty: %1 %": "Earplugs: %1 %",
  "Zdravi": "Health",
  "Jidlo": "Food",

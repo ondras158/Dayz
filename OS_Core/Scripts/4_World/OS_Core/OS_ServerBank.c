@@ -80,6 +80,8 @@ class OS_ServerBank
 
 	bool TryOpen(PlayerBase player)
 	{
+		if (OS_Wallets.s_UseLB)
+			return false;   // bankomaty má LBmaster Enhanced Banking
 		if (!IsNearAtm(player))
 			return false;
 		SendData(player);

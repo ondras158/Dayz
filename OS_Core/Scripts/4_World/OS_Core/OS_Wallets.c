@@ -7,6 +7,9 @@ class OS_WalletData
 
 class OS_Wallets
 {
+	//! účet je LBmaster ATM účet (u offline hráče se částka podrží tady a připíše se po připojení)
+	static bool s_UseLB;
+
 	protected ref map<string, ref OS_WalletData> m_Cache = new map<string, ref OS_WalletData>;
 	protected int m_StartingBalance;
 
@@ -87,7 +90,42 @@ class OS_Wallets
 		if (steamId == "")
 			return 0;
 		OS_WalletData data = GetData(steamId);
-		return data.Balance;
+		int own = data.Balance;
+#ifdef LBmaster_Core
+		if (s_UseLB)
+		{
+			PlayerBase online = OS_Util.FindPlayerBySteamId(steamId);
+			if (online)
+			{
+				LB_ATM_Playerbase atm = new LB_ATM_Playerbase(online);
+				int lbMoney = atm.GetATMMoney();
+				return lbMoney + own;
+			}
+		}
+#endif
+		return own;
+	}
+
+	//! LBmaster: částky podržené pro offline hráče převést na jeho ATM účet (po připojení)
+	void FlushToLB(PlayerBase player)
+	{
+#ifdef LBmaster_Core
+		if (!s_UseLB || !player)
+			return;
+		string steamId = OS_Util.SteamId(player);
+		if (steamId == "")
+			return;
+		OS_WalletData data = GetData(steamId);
+		if (data.Balance <= 0)
+			return;
+		LB_ATM_Playerbase atm = new LB_ATM_Playerbase(player);
+		int added = atm.AddATMMoney(data.Balance);
+		if (added <= 0)
+			return;
+		data.Balance = data.Balance - added;
+		Save(steamId, data);
+		OS_Util.Notify(player, OS_T("Banka"), OS_F("Na ucet pripsano %1 (prodej / vraceni penez, kdyz jsi byl offline).", added.ToString()), 8);
+#endif
 	}
 
 	void Add(string steamId, int amount)
@@ -95,6 +133,30 @@ class OS_Wallets
 		if (steamId == "" || amount == 0)
 			return;
 
+#ifdef LBmaster_Core
+		if (s_UseLB)
+		{
+			PlayerBase online = OS_Util.FindPlayerBySteamId(steamId);
+			if (online)
+			{
+				LB_ATM_Playerbase atm = new LB_ATM_Playerbase(online);
+				if (amount > 0)
+				{
+					int added = atm.AddATMMoney(amount);
+					amount = amount - added;   // co se nevešlo (plný účet), podrží se tady
+					if (amount <= 0)
+						return;
+				}
+				else
+				{
+					int removed = atm.RemoveATMMoney(-amount);
+					amount = amount + removed;
+					if (amount >= 0)
+						return;
+				}
+			}
+		}
+#endif
 		OS_WalletData data = GetData(steamId);
 		data.Balance = data.Balance + amount;
 		if (data.Balance < 0)
@@ -107,12 +169,9 @@ class OS_Wallets
 		if (steamId == "" || amount < 0)
 			return false;
 
-		OS_WalletData data = GetData(steamId);
-		if (data.Balance < amount)
+		if (GetBalance(steamId) < amount)
 			return false;
-
-		data.Balance = data.Balance - amount;
-		Save(steamId, data);
+		Add(steamId, -amount);
 		return true;
 	}
 

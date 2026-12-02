@@ -847,6 +847,10 @@ OS_Core se jim přizpůsobí (kód se zapne jen když mód běží - `#ifdef LBm
   Naše menu skupiny (J), jmenovky a značky spoluhráčů se vypnou - to vše má LBmaster.
 - **Mapa:** klávesu M a značky na mapě má LBmaster, naše mapa na M se vypne.
 - **Špunty:** naše špunty se vypnou (LBmaster Earplugs, taky klávesa N).
+- **Banka = LBmaster Enhanced Banking** (`Bank.json` → `UseLBmasterBanking: 1`): bankovní účet ve všech platbách
+  (obchod, auta, bazar, farmy…) je ATM účet LBmastera. Výplaty hráčům, kteří nejsou online (bazar), se podrží
+  a připíšou se po připojení. Naše bankomaty se vypnou. Naše bankovky `OS_Money_1` … `OS_Money_5000`
+  přidej do nastavení měny LBmastera (s hodnotou 1 … 5000), aby je jeho bankomat bral.
 - **Spawn:** při LBmaster Spawn System vypni naše menu spawnu a výbavu: `SpawnZones.json` → `"Enabled": 0`,
   `Loadouts.json` → `"Enabled": 0` (spacáky a výbavu pak řeší LBmaster).
 
