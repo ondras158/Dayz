@@ -44,7 +44,7 @@ class OS_Server
 
 	void OS_Server()
 	{
-		Print(OS_TAG + "Spoustim server modul...");
+		Print(OS_TAG + "Spoustim server modul, verze " + OS_VERSION);
 
 		// jazyk jako první - výchozí konfigy i zprávy už v něm
 		OS_Lang.LoadServer();
